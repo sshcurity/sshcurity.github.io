@@ -1123,3 +1123,6 @@ D20261219-acronis-cpanel-sec12765-78|TA0004|T1068|확인|CISA KEV 공식 JSON �
 D20261219-savingsbank-fed-ad-review|TA0001|T1078|확인|저축은행중앙회 회원사 공지 확인: 공격자가 회원 저축은행 계정을 탈취해 광고심의시스템에 비인가 로그인(최초 탈취 경로 미공개)
 D20261219-savingsbank-fed-ad-review|TA0009|T1213|확인|저축은행중앙회 회원사 공지 확인: 비인가 로그인으로 회원사 임직원 개인정보 8개 항목(저축은행명·성명·부서명·직함·아이디·이메일·사무실전화·휴대전화) 조회·유출
 D20261219-posco-enc-thesharp-breach|TA0009|T1213|확인|포스코이앤씨 홈페이지 공지 확인: '더샵' 홈페이지 회원 데이터베이스에서 5개 항목(ID·이름·생년월일·휴대전화·암호화된 비밀번호) 유출 정황 확인(최초 침투 경로는 조사 중으로 미공개)
+D20261220-redsys-payment-gateway-breach|TA0009|T1056.003|후보|언론 경유 Redsys 공식 발표 확인: 온라인 결제창 수기 입력 카드정보(카드번호·유효기간·CVV)만 노출되고 저장 카드·오프라인 단말기·Bizum은 영향 없어 결제 페이지 입력값 캡처 가능성(구체 침투 메커니즘은 Redsys 미공개로 후보)
+D20261220-hashicorp-hcp-terraform-ci-breach|TA0006|T1552|확인|HashiCorp 공식 보안 게시판(HCSEC-2026-64) 확인: 내부 CI 시스템 침해로 자동화 자격 증명 노출
+D20261220-hashicorp-hcp-terraform-ci-breach|TA0001|T1078|확인|HashiCorp 공식 보안 게시판 확인: HCP Terraform 일부 고객 조직에서 기존 권한 범위 내 API 토큰 비인가 사용 정황 확인, 해당 고객 개별 통지

@@ -440,10 +440,51 @@ function enhanceEditorialSvg(svg: SVGElement, palette: EditorialPalette) {
     }
   }
 
-  // 4) Mark only non-empty edge labels so empty edges never show phantom boxes
-  for (const lbl of svg.querySelectorAll<Element>(".edgeLabel")) {
-    if ((lbl.textContent ?? "").trim().length > 0) {
-      lbl.classList.add("has-edge-text")
+  // 4) Mark only non-empty edge labels and fit foreignObject + centering to actual rendered pill size
+  let resizedEdgeLabel = false
+  for (const lbl of svg.querySelectorAll<SVGGElement>("g.edgeLabel")) {
+    if ((lbl.textContent ?? "").trim().length === 0) continue
+    lbl.classList.add("has-edge-text")
+
+    const fo = lbl.querySelector<SVGForeignObjectElement>("foreignObject")
+    const bkg = fo?.querySelector<HTMLElement>(".labelBkg")
+    const labelG = lbl.querySelector<SVGGElement>("g.label")
+    if (!fo || !bkg) continue
+
+    // Temporarily give the foreignObject room so padding/border never force extra line wraps
+    const origW = parseFloat(fo.getAttribute("width") ?? "0") || 120
+    const maxPillW = Math.max(240, Math.ceil(origW) + 32)
+    fo.setAttribute("width", String(maxPillW))
+    fo.setAttribute("height", "240")
+    bkg.style.setProperty("display", "inline-block", "important")
+    bkg.style.setProperty("width", "max-content", "important")
+    bkg.style.setProperty("max-width", `${maxPillW - 4}px`, "important")
+    bkg.style.setProperty("white-space", "normal", "important")
+
+    const fitW = Math.ceil(bkg.offsetWidth) + 2
+    const fitH = Math.ceil(bkg.offsetHeight) + 2
+    if (fitW > 4 && fitH > 4) {
+      fo.setAttribute("width", String(fitW))
+      fo.setAttribute("height", String(fitH))
+      if (labelG) {
+        labelG.setAttribute(
+          "transform",
+          `translate(${(-fitW / 2).toFixed(2)}, ${(-fitH / 2).toFixed(2)})`,
+        )
+      }
+      resizedEdgeLabel = true
+    }
+  }
+
+  // Pad SVG viewBox slightly when edge labels were expanded so far-edge pills never clip at SVG bounds
+  if (resizedEdgeLabel) {
+    const vb = svg.getAttribute("viewBox")
+    if (vb) {
+      const parts = vb.trim().split(/[\s,]+/).map(Number)
+      if (parts.length === 4 && parts.every(Number.isFinite)) {
+        const [vx, vy, vw, vh] = parts
+        svg.setAttribute("viewBox", `${vx - 16} ${vy - 10} ${vw + 32} ${vh + 20}`)
+      }
     }
   }
 }

@@ -85,11 +85,7 @@ document.addEventListener("nav", () => {
     button.ariaLabel = "Copy source"
 
     const setCopyState = (copied: boolean) => {
-      if (isMermaid) {
-        button.innerHTML = copied ? svgCheck : svgCopy
-      } else {
-        button.innerHTML = `${copied ? svgCheck : svgCopy}<span>${copied ? "Copied" : "Copy"}</span>`
-      }
+      button.innerHTML = `${copied ? svgCheck : svgCopy}<span>${copied ? "Copied" : "Copy"}</span>`
       button.classList.toggle("copied", copied)
     }
     setCopyState(false)

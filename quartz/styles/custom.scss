@@ -365,8 +365,9 @@ pre {
   &:has(> code.mermaid) {
     border: 1px solid var(--lightgray);
     background-color: var(--codeBg);
-    padding: 1.15rem 0.9rem;
+    padding: 0;
     border-radius: 10px;
+    overflow: hidden;
   }
 
   & > code {

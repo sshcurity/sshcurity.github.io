@@ -1,47 +1,116 @@
-.expand-button {
-  position: absolute;
+// ---------------------------------------------------------------------------
+// Mermaid Diagram Frame, Toolbar, Canvas, SVG Typography & Pan-Zoom Modal
+// ---------------------------------------------------------------------------
+
+.mermaid-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.42rem 0.75rem 0.42rem 0.9rem;
+  background-color: var(--codeHeaderBg, var(--surfaceSubtle));
+  border-bottom: 1px solid var(--lightgray);
+  user-select: none;
+}
+
+.mermaid-title-group {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  padding: 0;
+  gap: 0.45rem;
+  color: var(--gray);
+
+  svg {
+    color: var(--secondary);
+    flex-shrink: 0;
+  }
+
+  .mermaid-kind {
+    font-family: var(--codeFont);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--gray);
+    line-height: 1;
+  }
+}
+
+.mermaid-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.mermaid-action-btn {
+  position: static !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.22rem 0.55rem;
   margin: 0;
-  top: 0.4rem;
-  right: 0; // NOTE: right will be set in mermaid.inline.ts
-  color: var(--darkgray);
-  background-color: var(--light);
-  border: 1px solid var(--lightgray);
+  width: auto !important;
+  height: auto !important;
   border-radius: 6px;
-  opacity: 0.78;
+  border: 1px solid var(--lightgray);
+  background-color: var(--light);
+  color: var(--darkgray);
+  font-family: var(--codeFont);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.2;
+  opacity: 0.92;
+  cursor: pointer;
   transition:
     opacity 0.15s ease,
     border-color 0.15s ease,
-    color 0.15s ease;
+    color 0.15s ease,
+    background-color 0.15s ease;
 
-  & > svg {
-    fill: currentColor;
+  svg {
+    stroke: currentColor;
+    fill: none;
+    flex-shrink: 0;
   }
 
   &:hover {
-    cursor: pointer;
     opacity: 1;
     border-color: var(--secondary);
     color: var(--secondary);
+    background-color: var(--highlight);
   }
 
-  &:focus {
-    outline: 0;
-  }
-}
-
-pre {
-  &:hover > .expand-button {
+  &.copied {
     opacity: 1;
-    transition: 0.2s;
+    color: var(--ok, #15803d);
+    border-color: var(--ok, #15803d);
   }
 }
 
+// Blueprint dot-grid canvas behind Mermaid SVG
+code.mermaid {
+  display: block;
+  max-height: 560px;
+  overflow: auto;
+  padding: 1.5rem 1.25rem !important;
+  background-color: var(--codeBg);
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--darkgray) 15%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 18px 18px;
+  cursor: zoom-in;
+}
+
+code.mermaid svg {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+// ---------------------------------------------------------------------------
+// Pan-Zoom Modal
+// ---------------------------------------------------------------------------
 #mermaid-container {
   position: fixed;
   contain: layout;
@@ -52,29 +121,63 @@ pre {
   height: 100vh;
   overflow: hidden;
   display: none;
-  backdrop-filter: blur(4px);
-  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  background: rgba(11, 15, 20, 0.62);
 
   &.active {
     display: inline-block;
   }
 
   & > #mermaid-space {
-    border: 1px solid var(--lightgray);
-    background-color: var(--light);
-    border-radius: 5px;
+    border: 1px solid var(--borderStrong, var(--lightgray));
+    background-color: var(--codeBg);
+    background-image: radial-gradient(
+      color-mix(in srgb, var(--darkgray) 14%, transparent) 1px,
+      transparent 1px
+    );
+    background-size: 20px 20px;
+    border-radius: 12px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
     position: fixed;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    height: 80vh;
-    width: 80vw;
+    height: 84vh;
+    width: 86vw;
     overflow: hidden;
+
+    & > .mermaid-modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--lightgray);
+      background: var(--light);
+      color: var(--darkgray);
+      cursor: pointer;
+      transition:
+        border-color 0.15s ease,
+        color 0.15s ease,
+        background-color 0.15s ease;
+
+      &:hover {
+        border-color: var(--secondary);
+        color: var(--secondary);
+        background: var(--highlight);
+      }
+    }
 
     & > .mermaid-content {
       position: relative;
       transform-origin: 0 0;
-      transition: transform 0.1s ease;
+      transition: transform 80ms ease-out;
       overflow: visible;
       min-height: 200px;
       min-width: 200px;
@@ -92,46 +195,56 @@ pre {
 
     & > .mermaid-controls {
       position: absolute;
-      bottom: 20px;
-      right: 20px;
+      bottom: 16px;
+      right: 16px;
       display: flex;
-      gap: 8px;
-      padding: 8px;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px;
       background: var(--light);
       border: 1px solid var(--lightgray);
-      border-radius: 6px;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-      z-index: 2;
+      border-radius: 9px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.14);
+      z-index: 3;
+
+      .mermaid-zoom-pct {
+        font-family: var(--codeFont);
+        font-size: 0.76rem;
+        font-weight: 600;
+        color: var(--gray);
+        min-width: 3.1rem;
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+      }
 
       .mermaid-control-button {
-        display: flex;
+        display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 32px;
-        height: 32px;
-        padding: 0;
-        border: 1px solid var(--darkgray);
-        background: var(--light);
+        min-width: 30px;
+        height: 30px;
+        padding: 0 8px;
+        border: 1px solid var(--lightgray);
+        background: var(--surface, var(--light));
         color: var(--dark);
-        border-radius: 4px;
+        border-radius: 6px;
         cursor: pointer;
-        font-size: 16px;
-        font-family: var(--bodyFont);
-        transition: all 0.2s ease;
+        font-size: 0.85rem;
+        font-weight: 600;
+        font-family: var(--codeFont);
+        transition:
+          border-color 0.15s ease,
+          background-color 0.15s ease,
+          color 0.15s ease;
 
         &:hover {
-          background: var(--lightgray);
+          border-color: var(--secondary);
+          color: var(--secondary);
+          background: var(--highlight);
         }
 
         &:active {
           transform: translateY(1px);
-        }
-
-        // Style the reset button differently
-        &:nth-child(2) {
-          width: auto;
-          padding: 0 12px;
-          font-size: 14px;
         }
       }
     }
@@ -140,87 +253,123 @@ pre {
 
 .mermaid-load-error {
   margin-bottom: 0.5rem;
-  padding: 0.55rem 0.9rem;
-  border: 1px solid var(--tertiary);
+  padding: 0.6rem 0.95rem;
+  border: 1px solid var(--lightgray);
+  border-left: 3px solid var(--warn, #b45309);
   border-radius: 8px;
-  background-color: var(--highlight);
+  background-color: var(--surface, var(--light));
   color: var(--darkgray);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
 }
 
-// Diagram polish: rounded shapes, slightly firmer strokes, quieter subgraphs and edge labels.
+// ---------------------------------------------------------------------------
+// Editorial SVG Node Cards, Clusters, Connectors & Pill Edge Labels
+// ---------------------------------------------------------------------------
 :is(code.mermaid, .mermaid-content) svg {
   .node rect,
-  .cluster rect {
-    rx: 8px;
-    ry: 8px;
+  .node polygon {
+    rx: 10px;
+    ry: 10px;
   }
 
-  .node :is(rect, polygon, circle) {
+  .node :is(rect, polygon, circle, path.basic) {
     stroke-width: 1.5px !important;
   }
 
+  .nodeLabel,
+  .label {
+    font-weight: 500;
+    line-height: 1.42;
+  }
+
+  // Subgraph / cluster region boxes
   .cluster rect {
+    rx: 12px;
+    ry: 12px;
+    stroke-width: 1.35px !important;
     stroke-dasharray: 5 4;
   }
 
-  .cluster-label .nodeLabel {
-    font-weight: 600;
+  .cluster-label .nodeLabel,
+  .cluster-label span,
+  .cluster-label p {
+    font-weight: 700 !important;
+    font-size: 13.5px !important;
+    letter-spacing: -0.01em;
   }
 
-  .edgeLabel {
-    font-size: 13px;
-  }
-
-  // Thin default edge/arrow strokes read as faint on both themes.
+  // Crisp connectors & arrows
   path.flowchart-link,
   .edgePath .path,
   .messageLine0,
   .messageLine1 {
-    stroke-width: 1.6px !important;
+    stroke-width: 1.75px !important;
+  }
+
+  // Non-overlapping pill edge labels (only on edges that actually carry text)
+  .edgeLabel {
+    font-size: 12.5px;
+    font-weight: 500;
+
+    .labelBkg {
+      background: transparent !important;
+      border: none;
+      padding: 0;
+    }
+
+    &.has-edge-text .labelBkg {
+      background-color: var(--light) !important;
+      border-radius: 6px;
+      border: 1px solid var(--borderStrong, var(--lightgray));
+      padding: 2px 8px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    p {
+      margin: 0;
+      line-height: 1.35;
+    }
+  }
+
+  // Sequence diagram actor boxes & notes
+  rect.actor {
+    rx: 8px;
+    ry: 8px;
+    stroke-width: 1.5px !important;
+  }
+
+  text.actor > tspan {
+    font-weight: 700;
+  }
+
+  rect.note {
+    rx: 8px;
+    ry: 8px;
+    stroke-width: 1.35px !important;
+  }
+
+  .messageText {
+    font-weight: 500;
+    font-size: 13px !important;
   }
 }
 
-// Light mode only: a pure-white node card against the code block's pale-gray
-// canvas (--codeBg) is a subtle tone difference on its own - a soft shadow gives
-// it the "floating card" separation a border alone doesn't. Dark mode skips this
-// (drop shadows read as muddy halos on a dark canvas); the lighter card fill and
-// full-accent border already carry the contrast there.
-:root:not([saved-theme="dark"]) :is(code.mermaid, .mermaid-content) svg .node :is(rect, polygon, circle) {
-  filter: drop-shadow(0 1px 2px rgba(27, 35, 48, 0.12));
+// Light mode: crisp floating elevation for node cards
+:root:not([saved-theme="dark"]) :is(code.mermaid, .mermaid-content) svg {
+  .node :is(rect, polygon, circle, path.basic),
+  rect.actor {
+    filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.07));
+  }
 }
 
-// Edge label background (mermaid's own `.labelBkg` rule only sets background-color,
-// via themeVariables.edgeLabelBackground - deliberately close to --codeBg so the
-// label blends into the canvas instead of standing out as a stray rectangle) - add
-// a badge shape on top so a blended-in label still reads as intentional, not a
-// rendering glitch, and doesn't sit flush against the line it's labelling.
-:is(code.mermaid, .mermaid-content) svg .labelBkg {
-  border-radius: 6px;
-  border: 1px solid var(--lightgray);
-  padding: 0.05rem 0.4rem;
-}
+// Dark mode: subtle deep drop shadow for separation on dark canvas
+:root[saved-theme="dark"] :is(code.mermaid, .mermaid-content) svg {
+  .node :is(rect, polygon, circle, path.basic),
+  rect.actor {
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+  }
 
-// Tall diagrams (e.g. a flowchart whose nested subgraphs stack top-to-bottom
-// despite requesting a horizontal direction) would otherwise force a long scroll
-// before the reader reaches the rest of the article - cap the inline view's
-// height. The cap goes on the *container*, not the svg: constraining the svg's
-// own height (with width:auto) makes the browser shrink width to match via the
-// intrinsic aspect ratio, which crushes text on very tall/narrow diagrams (a
-// 352x1995 diagram capped to 520px tall ends up ~92px wide, text ~3px). Instead
-// the svg keeps its natural size (only shrinking if wider than the column) and
-// the container scrolls vertically, so text stays fully legible; the expand
-// button's modal (.mermaid-content, not code.mermaid) still shows the diagram
-// at full size with pan/zoom.
-code.mermaid {
-  display: block;
-  max-height: 520px;
-  overflow-y: auto;
-}
-
-code.mermaid svg {
-  display: block;
-  width: auto;
-  max-width: 100%;
-  margin-inline: auto;
+  .edgeLabel.has-edge-text .labelBkg {
+    background-color: #151f2e !important;
+  }
 }

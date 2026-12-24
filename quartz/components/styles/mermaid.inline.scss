@@ -1,36 +1,50 @@
 // ---------------------------------------------------------------------------
-// Mermaid Diagram Frame, Toolbar, Canvas, SVG Typography & Pan-Zoom Modal
+// Style 3 Editorial Security Research Diagram System (Wiz / Cloudflare feel)
+// Token definitions (--ed-sans, --ed-canvas, etc.) live in custom.scss (external
+// index.css) so Preact inline <style> escaping never touches quoted font names.
 // ---------------------------------------------------------------------------
+
+pre.has-mermaid-header {
+  border: 1px solid var(--ed-border) !important;
+  background-color: var(--ed-canvas) !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+
+:root[saved-theme="dark"] pre.has-mermaid-header {
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+}
 
 .mermaid-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.42rem 0.75rem 0.42rem 0.9rem;
-  background-color: var(--codeHeaderBg, var(--surfaceSubtle));
-  border-bottom: 1px solid var(--lightgray);
+  padding: 0.52rem 0.85rem 0.52rem 1rem;
+  background-color: var(--ed-bar-bg);
+  border-bottom: 1px solid var(--ed-border);
   user-select: none;
 }
 
 .mermaid-title-group {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  color: var(--gray);
+  gap: 0.5rem;
+  color: var(--ed-muted);
 
   svg {
-    color: var(--secondary);
+    color: var(--ed-accent);
     flex-shrink: 0;
   }
 
   .mermaid-kind {
     font-family: var(--codeFont);
     font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
+    font-weight: 700;
+    letter-spacing: 0.07em;
     text-transform: uppercase;
-    color: var(--gray);
+    color: var(--ed-muted);
     line-height: 1;
   }
 }
@@ -46,19 +60,19 @@
   display: inline-flex;
   align-items: center;
   gap: 0.32rem;
-  padding: 0.22rem 0.55rem;
+  padding: 0.24rem 0.6rem;
   margin: 0;
   width: auto !important;
   height: auto !important;
   border-radius: 6px;
-  border: 1px solid var(--lightgray);
-  background-color: var(--light);
-  color: var(--darkgray);
+  border: 1px solid var(--ed-border-strong);
+  background-color: var(--ed-canvas);
+  color: var(--ed-pill-text);
   font-family: var(--codeFont);
   font-size: 0.72rem;
   font-weight: 600;
   line-height: 1.2;
-  opacity: 0.92;
+  opacity: 0.94;
   cursor: pointer;
   transition:
     opacity 0.15s ease,
@@ -74,30 +88,25 @@
 
   &:hover {
     opacity: 1;
-    border-color: var(--secondary);
-    color: var(--secondary);
+    border-color: var(--ed-accent);
+    color: var(--ed-accent);
     background-color: var(--highlight);
   }
 
   &.copied {
     opacity: 1;
-    color: var(--ok, #15803d);
-    border-color: var(--ok, #15803d);
+    color: var(--ok, #10b981);
+    border-color: var(--ok, #10b981);
   }
 }
 
-// Blueprint dot-grid canvas behind Mermaid SVG
 code.mermaid {
   display: block;
-  max-height: 560px;
+  max-height: 580px;
   overflow: auto;
   padding: 1.5rem 1.25rem !important;
-  background-color: var(--codeBg);
-  background-image: radial-gradient(
-    color-mix(in srgb, var(--darkgray) 15%, transparent) 1px,
-    transparent 1px
-  );
-  background-size: 18px 18px;
+  background-color: var(--ed-canvas);
+  font-family: var(--ed-sans) !important;
   cursor: zoom-in;
 }
 
@@ -106,6 +115,7 @@ code.mermaid svg {
   width: auto;
   max-width: 100%;
   margin-inline: auto;
+  font-family: var(--ed-sans) !important;
 }
 
 // ---------------------------------------------------------------------------
@@ -123,22 +133,17 @@ code.mermaid svg {
   display: none;
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
-  background: rgba(11, 15, 20, 0.62);
+  background: rgba(11, 17, 32, 0.72);
 
   &.active {
     display: inline-block;
   }
 
   & > #mermaid-space {
-    border: 1px solid var(--borderStrong, var(--lightgray));
-    background-color: var(--codeBg);
-    background-image: radial-gradient(
-      color-mix(in srgb, var(--darkgray) 14%, transparent) 1px,
-      transparent 1px
-    );
-    background-size: 20px 20px;
+    border: 1px solid var(--ed-border-strong);
+    background-color: var(--ed-canvas);
     border-radius: 12px;
-    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.42);
     position: fixed;
     top: 50%;
     left: 50%;
@@ -158,9 +163,9 @@ code.mermaid svg {
       width: 34px;
       height: 34px;
       border-radius: 8px;
-      border: 1px solid var(--lightgray);
-      background: var(--light);
-      color: var(--darkgray);
+      border: 1px solid var(--ed-border-strong);
+      background: var(--ed-bar-bg);
+      color: var(--ed-pill-text);
       cursor: pointer;
       transition:
         border-color 0.15s ease,
@@ -168,8 +173,8 @@ code.mermaid svg {
         background-color 0.15s ease;
 
       &:hover {
-        border-color: var(--secondary);
-        color: var(--secondary);
+        border-color: var(--ed-accent);
+        color: var(--ed-accent);
         background: var(--highlight);
       }
     }
@@ -190,6 +195,7 @@ code.mermaid svg {
       svg {
         max-width: none;
         height: auto;
+        font-family: var(--ed-sans) !important;
       }
     }
 
@@ -201,17 +207,17 @@ code.mermaid svg {
       align-items: center;
       gap: 6px;
       padding: 6px 8px;
-      background: var(--light);
-      border: 1px solid var(--lightgray);
+      background: var(--ed-bar-bg);
+      border: 1px solid var(--ed-border-strong);
       border-radius: 9px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.14);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.18);
       z-index: 3;
 
       .mermaid-zoom-pct {
         font-family: var(--codeFont);
         font-size: 0.76rem;
         font-weight: 600;
-        color: var(--gray);
+        color: var(--ed-muted);
         min-width: 3.1rem;
         text-align: center;
         font-variant-numeric: tabular-nums;
@@ -224,8 +230,8 @@ code.mermaid svg {
         min-width: 30px;
         height: 30px;
         padding: 0 8px;
-        border: 1px solid var(--lightgray);
-        background: var(--surface, var(--light));
+        border: 1px solid var(--ed-border-strong);
+        background: var(--ed-canvas);
         color: var(--dark);
         border-radius: 6px;
         cursor: pointer;
@@ -238,8 +244,8 @@ code.mermaid svg {
           color 0.15s ease;
 
         &:hover {
-          border-color: var(--secondary);
-          color: var(--secondary);
+          border-color: var(--ed-accent);
+          color: var(--ed-accent);
           background: var(--highlight);
         }
 
@@ -254,10 +260,10 @@ code.mermaid svg {
 .mermaid-load-error {
   margin-bottom: 0.5rem;
   padding: 0.6rem 0.95rem;
-  border: 1px solid var(--lightgray);
-  border-left: 3px solid var(--warn, #b45309);
+  border: 1px solid var(--ed-border-strong);
+  border-left: 3px solid var(--warn, #d97706);
   border-radius: 8px;
-  background-color: var(--surface, var(--light));
+  background-color: var(--ed-bar-bg);
   color: var(--darkgray);
   font-size: 0.88rem;
 }
@@ -266,36 +272,70 @@ code.mermaid svg {
 // Editorial SVG Node Cards, Clusters, Connectors & Pill Edge Labels
 // ---------------------------------------------------------------------------
 :is(code.mermaid, .mermaid-content) svg {
+  .nodeLabel,
+  .nodeLabel *,
+  .label,
+  .label *,
+  .cluster-label,
+  .cluster-label *,
+  .edgeLabel,
+  .edgeLabel *,
+  .messageText,
+  text {
+    font-family: var(--ed-sans) !important;
+  }
+
+  .cluster-label foreignObject {
+    overflow: visible !important;
+  }
+
   .node rect,
   .node polygon {
-    rx: 10px;
-    ry: 10px;
+    rx: 8px;
+    ry: 8px;
   }
 
   .node :is(rect, polygon, circle, path.basic) {
-    stroke-width: 1.5px !important;
+    stroke-width: 1.25px !important;
+  }
+
+  .ed-top-accent {
+    pointer-events: none;
+    stroke: none !important;
   }
 
   .nodeLabel,
   .label {
     font-weight: 500;
-    line-height: 1.42;
+    line-height: 1.42 !important;
+    letter-spacing: -0.01em;
   }
 
-  // Subgraph / cluster region boxes
+  .nodeLabel p,
+  .cluster-label p,
+  .edgeLabel p {
+    margin: 0 !important;
+    line-height: 1.45 !important;
+    word-break: normal !important;
+  }
+
+  // Subtle dashed editorial cluster zones
   .cluster rect {
-    rx: 12px;
-    ry: 12px;
-    stroke-width: 1.35px !important;
+    rx: 10px;
+    ry: 10px;
+    stroke-width: 1.25px !important;
     stroke-dasharray: 5 4;
   }
 
   .cluster-label .nodeLabel,
   .cluster-label span,
   .cluster-label p {
+    font-family: var(--ed-sans) !important;
     font-weight: 700 !important;
-    font-size: 13.5px !important;
+    font-size: 13px !important;
     letter-spacing: -0.01em;
+    white-space: nowrap;
+    color: var(--ed-muted) !important;
   }
 
   // Crisp connectors & arrows
@@ -306,10 +346,10 @@ code.mermaid svg {
     stroke-width: 1.75px !important;
   }
 
-  // Non-overlapping pill edge labels (only on edges that actually carry text)
+  // Rounded badge pill edge labels (strictly only when text exists)
   .edgeLabel {
-    font-size: 12.5px;
-    font-weight: 500;
+    font-size: 12px;
+    font-weight: 600;
 
     .labelBkg {
       background: transparent !important;
@@ -318,11 +358,16 @@ code.mermaid svg {
     }
 
     &.has-edge-text .labelBkg {
-      background-color: var(--light) !important;
-      border-radius: 6px;
-      border: 1px solid var(--borderStrong, var(--lightgray));
-      padding: 2px 8px;
+      background-color: var(--ed-pill-bg) !important;
+      border-radius: 999px;
+      border: 1px solid var(--ed-pill-border);
+      padding: 2px 9px;
       box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    &.has-edge-text span,
+    &.has-edge-text p {
+      color: var(--ed-pill-text) !important;
     }
 
     p {
@@ -331,11 +376,11 @@ code.mermaid svg {
     }
   }
 
-  // Sequence diagram actor boxes & notes
+  // Sequence diagram actors & notes
   rect.actor {
     rx: 8px;
     ry: 8px;
-    stroke-width: 1.5px !important;
+    stroke-width: 1.25px !important;
   }
 
   text.actor > tspan {
@@ -345,7 +390,7 @@ code.mermaid svg {
   rect.note {
     rx: 8px;
     ry: 8px;
-    stroke-width: 1.35px !important;
+    stroke-width: 1.25px !important;
   }
 
   .messageText {
@@ -354,22 +399,18 @@ code.mermaid svg {
   }
 }
 
-// Light mode: crisp floating elevation for node cards
+// Light mode card elevation
 :root:not([saved-theme="dark"]) :is(code.mermaid, .mermaid-content) svg {
   .node :is(rect, polygon, circle, path.basic),
   rect.actor {
-    filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.07));
+    filter: drop-shadow(0 1px 3px rgba(15, 23, 42, 0.06));
   }
 }
 
-// Dark mode: subtle deep drop shadow for separation on dark canvas
+// Dark mode card depth
 :root[saved-theme="dark"] :is(code.mermaid, .mermaid-content) svg {
   .node :is(rect, polygon, circle, path.basic),
   rect.actor {
-    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
-  }
-
-  .edgeLabel.has-edge-text .labelBkg {
-    background-color: #151f2e !important;
+    filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.35));
   }
 }

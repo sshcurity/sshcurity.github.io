@@ -49,6 +49,19 @@ $hangul-range: U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7AF, U+D7B0-D7FF;
   --warn: #b45309;
   --bad: #b91c1c;
   --info: #1d4ed8;
+
+  // Style 3 Editorial Security Research Diagram Tokens (Light)
+  --ed-sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Segoe UI", "Malgun Gothic", sans-serif;
+  --ed-canvas: #f8fafc;
+  --ed-bar-bg: #ffffff;
+  --ed-border: #e2e8f0;
+  --ed-border-strong: #cbd5e1;
+  --ed-pill-bg: #ffffff;
+  --ed-pill-border: #cbd5e1;
+  --ed-pill-text: #334155;
+  --ed-muted: #64748b;
+  --ed-accent: #0284c7;
 }
 
 :root[saved-theme="dark"]:root {
@@ -67,6 +80,17 @@ $hangul-range: U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7AF, U+D7B0-D7FF;
   --warn: #fbbf24;
   --bad: #f87171;
   --info: #60a5fa;
+
+  // Style 3 Editorial Security Research Diagram Tokens (Dark)
+  --ed-canvas: #0b1120;
+  --ed-bar-bg: #0f172a;
+  --ed-border: #1e293b;
+  --ed-border-strong: #334155;
+  --ed-pill-bg: #1e293b;
+  --ed-pill-border: #334155;
+  --ed-pill-text: #cbd5e1;
+  --ed-muted: #94a3b8;
+  --ed-accent: #38bdf8;
 }
 
 // ---------------------------------------------------------------------------

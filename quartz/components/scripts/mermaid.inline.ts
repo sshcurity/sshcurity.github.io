@@ -5,6 +5,8 @@ interface Position {
   y: number
 }
 
+const SVG_NS = "http://www.w3.org/2000/svg"
+
 const SVG_DIAGRAM_ICON =
   '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="8.5" y="14" width="7" height="7" rx="1.5"/><path d="M6.5 10v2a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-2"/><path d="M12 13v1"/></svg>'
 
@@ -20,12 +22,12 @@ function detectDiagramKind(source: string): string {
       .split("\n")
       .map((l) => l.trim())
       .find((l) => l && !l.startsWith("%%")) ?? ""
-  if (/^(flowchart|graph)\b/i.test(firstLine)) return "FLOWCHART"
-  if (/^sequenceDiagram\b/i.test(firstLine)) return "SEQUENCE"
-  if (/^stateDiagram/i.test(firstLine)) return "STATE"
-  if (/^classDiagram\b/i.test(firstLine)) return "CLASS"
-  if (/^erDiagram\b/i.test(firstLine)) return "ER DIAGRAM"
-  if (/^gantt\b/i.test(firstLine)) return "TIMELINE"
+  if (/^(flowchart|graph)\b/i.test(firstLine)) return "DIAGRAM · FLOWCHART"
+  if (/^sequenceDiagram\b/i.test(firstLine)) return "DIAGRAM · SEQUENCE"
+  if (/^stateDiagram/i.test(firstLine)) return "DIAGRAM · STATE"
+  if (/^classDiagram\b/i.test(firstLine)) return "DIAGRAM · CLASS"
+  if (/^erDiagram\b/i.test(firstLine)) return "DIAGRAM · ER"
+  if (/^gantt\b/i.test(firstLine)) return "DIAGRAM · TIMELINE"
   return "DIAGRAM"
 }
 
@@ -89,11 +91,15 @@ class DiagramPanZoom {
     for (const cleanup of this.cleanups) {
       cleanup()
     }
-    this.container.querySelectorAll(".mermaid-controls, .mermaid-modal-close").forEach((el) => el.remove())
+    this.container
+      .querySelectorAll(".mermaid-controls, .mermaid-modal-close")
+      .forEach((el) => el.remove())
   }
 
   private setupNavigationControls() {
-    this.container.querySelectorAll(".mermaid-controls, .mermaid-modal-close").forEach((el) => el.remove())
+    this.container
+      .querySelectorAll(".mermaid-controls, .mermaid-modal-close")
+      .forEach((el) => el.remove())
 
     const closeBtn = document.createElement("button")
     closeBtn.type = "button"
@@ -240,67 +246,205 @@ class DiagramPanZoom {
   }
 }
 
-const cssVars = [
-  "--secondary",
-  "--tertiary",
-  "--gray",
-  "--light",
-  "--lightgray",
-  "--highlight",
-  "--dark",
-  "--darkgray",
-  "--codeBg",
-  "--bodyFont",
-] as const
-
-function mix(a: string, b: string, t: number): string {
-  const expand = (h: string) => {
-    const s = h.trim()
-    return s.length === 4 ? "#" + [...s.slice(1)].map((c) => c + c).join("") : s
-  }
-  const [ea, eb] = [expand(a), expand(b)]
-  const hexColor = /^#[0-9a-fA-F]{6,8}$/
-  if (!hexColor.test(ea) || !hexColor.test(eb)) return a
-  const p = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16))
-  const [x, y] = [p(ea), p(eb)]
-  return (
-    "#" +
-    x
-      .map((v, i) =>
-        Math.round(v + (y[i] - v) * t)
-          .toString(16)
-          .padStart(2, "0"),
-      )
-      .join("")
-  )
+// Style 3 Editorial Security Research palette (Wiz / Cloudflare aesthetic)
+interface EditorialPalette {
+  canvas: string
+  cardFill: string
+  cardBorder: string
+  text: string
+  mutedText: string
+  line: string
+  clusterBkg: string
+  clusterBorder: string
+  edgeLabelBg: string
+  accentDefault: string
+  accentWarn: string
+  accentCrit: string
+  accentSafe: string
+  critFill: string
+  critBorder: string
+  warnFill: string
+  warnBorder: string
+  safeFill: string
+  safeBorder: string
+  noteBg: string
+  noteBorder: string
 }
 
-// Semantic tint by marker emoji in the label: 🚨 risk, 🛡️/✅ safe, ⚠️ caution.
-const SEMANTIC: [RegExp, string, string][] = [
-  [/🚨/, "#dc2626", "#f87171"],
-  [/🛡️|✅/, "#15803d", "#4ade80"],
-  [/⚠️/, "#d97706", "#fbbf24"],
-]
-
-function tintSemantic(svg: SVGElement, cardBase: string, darkMode: boolean) {
-  const paint = (shapes: NodeListOf<SVGElement>, hue: string, fillT: number, strokeT: number) => {
-    for (const s of shapes) {
-      s.style.setProperty("fill", mix(cardBase, hue, fillT), "important")
-      s.style.setProperty("stroke", mix(cardBase, hue, strokeT), "important")
+function getEditorialPalette(darkMode: boolean): EditorialPalette {
+  if (darkMode) {
+    return {
+      canvas: "#0b1120",
+      cardFill: "#111827",
+      cardBorder: "#1f2937",
+      text: "#f8fafc",
+      mutedText: "#94a3b8",
+      line: "#64748b",
+      clusterBkg: "#0f172a",
+      clusterBorder: "#334155",
+      edgeLabelBg: "#1e293b",
+      accentDefault: "#38bdf8",
+      accentWarn: "#f59e0b",
+      accentCrit: "#ef4444",
+      accentSafe: "#10b981",
+      critFill: "#1c1015",
+      critBorder: "#451a22",
+      warnFill: "#1c170f",
+      warnBorder: "#422f14",
+      safeFill: "#0d1f18",
+      safeBorder: "#164332",
+      noteBg: "#1c170f",
+      noteBorder: "#f59e0b",
     }
   }
-  for (const el of svg.querySelectorAll<SVGElement>(".node, .cluster")) {
-    const label = el.querySelector(".nodeLabel, .cluster-label, .label")?.textContent ?? ""
-    const hit = SEMANTIC.find(([re]) => re.test(label))
-    if (!hit) continue
-    const hue = darkMode ? hit[2] : hit[1]
-    const isCluster = el.classList.contains("cluster")
-    paint(
-      el.querySelectorAll(isCluster ? ":scope > rect" : "rect, polygon, circle, path.basic"),
-      hue,
-      isCluster ? (darkMode ? 0.08 : 0.05) : darkMode ? 0.18 : 0.09,
-      isCluster ? 0.55 : 0.78,
-    )
+  return {
+    canvas: "#f8fafc",
+    cardFill: "#ffffff",
+    cardBorder: "#cbd5e1",
+    text: "#0f172a",
+    mutedText: "#475569",
+    line: "#475569",
+    clusterBkg: "#f1f5f9",
+    clusterBorder: "#cbd5e1",
+    edgeLabelBg: "#ffffff",
+    accentDefault: "#0284c7",
+    accentWarn: "#d97706",
+    accentCrit: "#dc2626",
+    accentSafe: "#059669",
+    critFill: "#fef2f2",
+    critBorder: "#fca5a5",
+    warnFill: "#fffbeb",
+    warnBorder: "#fcd34d",
+    safeFill: "#ecfdf5",
+    safeBorder: "#6ee7b7",
+    noteBg: "#fffbeb",
+    noteBorder: "#d97706",
+  }
+}
+
+type NodeTone = "default" | "warn" | "crit" | "safe"
+
+function classifyNodeTone(label: string): NodeTone {
+  if (/🚨/.test(label)) return "crit"
+  if (/🛡️|✅/.test(label)) return "safe"
+  if (/⚠️/.test(label)) return "warn"
+  return "default"
+}
+
+// Create a pure-path top accent bar matching rx=8 card corners (no clipPath IDs, clone-safe)
+function makeTopAccentPath(x: number, y: number, w: number, color: string): SVGPathElement {
+  const r = Math.min(8, w / 4)
+  const barH = 3.5
+  const dy = Math.min(barH, r)
+  const dx = r - Math.sqrt(Math.max(0, r * r - (r - dy) * (r - dy)))
+  const path = document.createElementNS(SVG_NS, "path")
+  path.setAttribute(
+    "d",
+    `M ${(x + dx).toFixed(2)} ${(y + dy).toFixed(2)} A ${r} ${r} 0 0 1 ${(x + r).toFixed(2)} ${y.toFixed(2)} L ${(x + w - r).toFixed(2)} ${y.toFixed(2)} A ${r} ${r} 0 0 1 ${(x + w - dx).toFixed(2)} ${(y + dy).toFixed(2)} Z`,
+  )
+  path.style.setProperty("fill", color, "important")
+  path.style.setProperty("stroke", "none", "important")
+  path.setAttribute("class", "ed-top-accent")
+  return path
+}
+
+// Enhance rendered Mermaid SVG with Style 3 editorial card accents & clean edge pills
+function enhanceEditorialSvg(svg: SVGElement, palette: EditorialPalette) {
+  // 1) Flowchart / state / class rectangular nodes: top 3px accent bar + semantic tones
+  for (const node of svg.querySelectorAll<SVGGElement>(".node")) {
+    const label = node.querySelector(".nodeLabel, .label")?.textContent ?? ""
+    const tone = classifyNodeTone(label)
+    const accent =
+      tone === "crit"
+        ? palette.accentCrit
+        : tone === "warn"
+          ? palette.accentWarn
+          : tone === "safe"
+            ? palette.accentSafe
+            : palette.accentDefault
+
+    const cardFill =
+      tone === "crit"
+        ? palette.critFill
+        : tone === "warn"
+          ? palette.warnFill
+          : tone === "safe"
+            ? palette.safeFill
+            : palette.cardFill
+
+    const cardBorder =
+      tone === "crit"
+        ? palette.critBorder
+        : tone === "warn"
+          ? palette.warnBorder
+          : tone === "safe"
+            ? palette.safeBorder
+            : palette.cardBorder
+
+    const rect = node.querySelector<SVGRectElement>(":scope > rect")
+    if (rect) {
+      rect.style.setProperty("fill", cardFill, "important")
+      rect.style.setProperty("stroke", cardBorder, "important")
+      rect.setAttribute("rx", "8")
+      rect.setAttribute("ry", "8")
+
+      const x = parseFloat(rect.getAttribute("x") ?? "NaN")
+      const y = parseFloat(rect.getAttribute("y") ?? "NaN")
+      const w = parseFloat(rect.getAttribute("width") ?? "NaN")
+      if (Number.isFinite(x) && Number.isFinite(y) && Number.isFinite(w) && w >= 24) {
+        rect.insertAdjacentElement("afterend", makeTopAccentPath(x, y, w, accent))
+      }
+    } else {
+      // Diamonds, stadiums, cylinders, circles
+      for (const shape of node.querySelectorAll<SVGElement>("polygon, circle, path.basic")) {
+        shape.style.setProperty("fill", cardFill, "important")
+        shape.style.setProperty("stroke", accent, "important")
+      }
+    }
+  }
+
+  // 2) Subgraph / cluster zones: subtle editorial dashed containers
+  for (const cluster of svg.querySelectorAll<SVGGElement>(".cluster")) {
+    const label = cluster.querySelector(".cluster-label, .nodeLabel, .label")?.textContent ?? ""
+    const tone = classifyNodeTone(label)
+    const rect = cluster.querySelector<SVGRectElement>(":scope > rect")
+    if (!rect) continue
+    rect.setAttribute("rx", "10")
+    rect.setAttribute("ry", "10")
+    if (tone === "crit") {
+      rect.style.setProperty("fill", palette.critFill, "important")
+      rect.style.setProperty("stroke", palette.critBorder, "important")
+    } else if (tone === "warn") {
+      rect.style.setProperty("fill", palette.warnFill, "important")
+      rect.style.setProperty("stroke", palette.warnBorder, "important")
+    } else if (tone === "safe") {
+      rect.style.setProperty("fill", palette.safeFill, "important")
+      rect.style.setProperty("stroke", palette.safeBorder, "important")
+    } else {
+      rect.style.setProperty("fill", palette.clusterBkg, "important")
+      rect.style.setProperty("stroke", palette.clusterBorder, "important")
+    }
+  }
+
+  // 3) Sequence diagram actor cards: crisp top accent bar
+  for (const actorRect of svg.querySelectorAll<SVGRectElement>("rect.actor")) {
+    actorRect.style.setProperty("fill", palette.cardFill, "important")
+    actorRect.style.setProperty("stroke", palette.cardBorder, "important")
+    actorRect.setAttribute("rx", "8")
+    actorRect.setAttribute("ry", "8")
+    const x = parseFloat(actorRect.getAttribute("x") ?? "NaN")
+    const y = parseFloat(actorRect.getAttribute("y") ?? "NaN")
+    const w = parseFloat(actorRect.getAttribute("width") ?? "NaN")
+    if (Number.isFinite(x) && Number.isFinite(y) && Number.isFinite(w) && w >= 24) {
+      actorRect.insertAdjacentElement("afterend", makeTopAccentPath(x, y, w, palette.accentDefault))
+    }
+  }
+
+  // 4) Mark only non-empty edge labels so empty edges never show phantom boxes
+  for (const lbl of svg.querySelectorAll<Element>(".edgeLabel")) {
+    if ((lbl.textContent ?? "").trim().length > 0) {
+      lbl.classList.add("has-edge-text")
+    }
   }
 }
 
@@ -331,6 +475,9 @@ function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
     )
   })
 }
+
+const EDITORIAL_FONT_STACK =
+  '"Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", "Malgun Gothic", sans-serif'
 
 let mermaidImport = undefined
 document.addEventListener("nav", async () => {
@@ -380,30 +527,8 @@ document.addEventListener("nav", async () => {
           }
         }
 
-        const computedStyleMap = cssVars.reduce(
-          (acc, key) => {
-            acc[key] = window.getComputedStyle(document.documentElement).getPropertyValue(key)
-            return acc
-          },
-          {} as Record<(typeof cssVars)[number], string>,
-        )
-
         const darkMode = document.documentElement.getAttribute("saved-theme") === "dark"
-        const c = computedStyleMap
-        const bg = c["--light"].trim()
-        const accent = c["--secondary"].trim()
-        const text = c["--dark"].trim()
-        const darkgray = c["--darkgray"].trim()
-
-        // Distinct elevated card fills & crisp connector strokes for both Theme C and Theme B
-        const nodeFill = darkMode ? "#151f2e" : "#ffffff"
-        const nodeBorder = darkMode ? accent : mix(bg, accent, 0.78)
-        const lineColor = darkMode ? "#8ea3bc" : "#475569"
-        const clusterBkg = darkMode ? "#101824" : "#eef3fa"
-        const clusterBorder = darkMode ? "#304766" : "#b8cae0"
-        const edgeLabelBg = darkMode ? "#151f2e" : "#ffffff"
-        const noteBg = darkMode ? "#261f12" : "#fffbeb"
-        const noteBorder = darkMode ? "#d99b38" : "#d97706"
+        const p = getEditorialPalette(darkMode)
 
         mermaid.initialize({
           startOnLoad: false,
@@ -411,51 +536,51 @@ document.addEventListener("nav", async () => {
           theme: "base",
           themeVariables: {
             darkMode,
-            background: bg,
-            fontFamily: `${c["--bodyFont"]}, "D2Coding", system-ui, sans-serif`,
-            fontSize: "14.5px",
-            primaryColor: nodeFill,
-            primaryTextColor: text,
-            primaryBorderColor: nodeBorder,
-            secondaryColor: darkMode ? "#182436" : "#f1f5f9",
-            tertiaryColor: clusterBkg,
-            lineColor,
-            textColor: text,
-            clusterBkg,
-            clusterBorder,
-            titleColor: text,
-            edgeLabelBackground: edgeLabelBg,
-            nodeTextColor: text,
-            actorBkg: nodeFill,
-            actorBorder: nodeBorder,
-            actorTextColor: text,
-            actorLineColor: darkMode ? "#4a607a" : "#94a3b8",
-            signalColor: lineColor,
-            signalTextColor: text,
-            labelBoxBkgColor: nodeFill,
-            labelBoxBorderColor: nodeBorder,
-            labelTextColor: text,
-            loopTextColor: darkgray,
-            noteBkgColor: noteBg,
-            noteBorderColor: noteBorder,
-            noteTextColor: text,
-            activationBkgColor: mix(nodeFill, accent, darkMode ? 0.22 : 0.14),
-            activationBorderColor: nodeBorder,
-            sequenceNumberColor: bg,
+            background: p.canvas,
+            fontFamily: EDITORIAL_FONT_STACK,
+            fontSize: "14px",
+            primaryColor: p.cardFill,
+            primaryTextColor: p.text,
+            primaryBorderColor: p.cardBorder,
+            secondaryColor: p.clusterBkg,
+            tertiaryColor: p.clusterBkg,
+            lineColor: p.line,
+            textColor: p.text,
+            clusterBkg: p.clusterBkg,
+            clusterBorder: p.clusterBorder,
+            titleColor: p.text,
+            edgeLabelBackground: p.edgeLabelBg,
+            nodeTextColor: p.text,
+            actorBkg: p.cardFill,
+            actorBorder: p.cardBorder,
+            actorTextColor: p.text,
+            actorLineColor: p.clusterBorder,
+            signalColor: p.line,
+            signalTextColor: p.text,
+            labelBoxBkgColor: p.cardFill,
+            labelBoxBorderColor: p.cardBorder,
+            labelTextColor: p.text,
+            loopTextColor: p.mutedText,
+            noteBkgColor: p.noteBg,
+            noteBorderColor: p.noteBorder,
+            noteTextColor: p.text,
+            activationBkgColor: darkMode ? "#17253d" : "#e0f2fe",
+            activationBorderColor: p.accentDefault,
+            sequenceNumberColor: p.canvas,
           },
           flowchart: {
-            padding: 16,
-            nodeSpacing: 38,
-            rankSpacing: 44,
+            padding: 18,
+            nodeSpacing: 40,
+            rankSpacing: 46,
             curve: "basis",
             htmlLabels: true,
-            subGraphTitleMargin: { top: 24, bottom: 12 },
+            subGraphTitleMargin: { top: 24, bottom: 14 },
           },
           sequence: {
-            boxMargin: 12,
-            boxTextMargin: 8,
-            noteMargin: 12,
-            messageMargin: 42,
+            boxMargin: 14,
+            boxTextMargin: 10,
+            noteMargin: 14,
+            messageMargin: 44,
             mirrorActors: false,
             wrap: true,
           },
@@ -468,16 +593,10 @@ document.addEventListener("nav", async () => {
           showMermaidLoadError(nodes)
           return
         }
-        const semanticBase = darkMode ? "#151f2e" : "#ffffff"
+
         for (const node of nodes) {
           const svg = node.querySelector("svg")
-          if (!svg) continue
-          tintSemantic(svg, semanticBase, darkMode)
-          for (const lbl of svg.querySelectorAll<Element>(".edgeLabel")) {
-            if ((lbl.textContent ?? "").trim().length > 0) {
-              lbl.classList.add("has-edge-text")
-            }
-          }
+          if (svg) enhanceEditorialSvg(svg, p)
         }
       } while (pendingRerender)
     } finally {
@@ -485,9 +604,13 @@ document.addEventListener("nav", async () => {
     }
   }
 
-  // Register before first render so a theme toggle mid-render queues cleanly
   document.addEventListener("themechange", renderMermaid)
   window.addCleanup(() => document.removeEventListener("themechange", renderMermaid))
+
+  // Wait briefly for web fonts (Pretendard) so Mermaid measures text boxes accurately
+  if (document.fonts?.ready) {
+    await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))])
+  }
 
   await renderMermaid()
 
@@ -503,7 +626,6 @@ document.addEventListener("nav", async () => {
     const expandBtn = pre.querySelector(".expand-button") as HTMLButtonElement | null
     const popupContainer = pre.querySelector("#mermaid-container") as HTMLElement | null
 
-    // Build integrated toolbar frame matching .code-header
     if (!pre.querySelector(".mermaid-header")) {
       const header = document.createElement("div")
       header.className = "mermaid-header"

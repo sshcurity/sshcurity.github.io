@@ -4,14 +4,9 @@ import { learningOrderSort } from "./quartz/learningOrder"
 
 const explorerSortFn = learningOrderSort
 
-// Home pages (site root + per-language landing pages) show their own hero
-// instead of the generic article header, so breadcrumbs/title/date-and-
-// reading-time would just repeat "SshCurity" and metadata nobody asked for.
 const isHomePage = (slug: string) => slug === "index" || slug === "ko/index" || slug === "en/index"
 
-// Only real Korean articles: drop index/listing pages (folder notes, the site root,
-// "(translation pending)" EN stubs all end in "/index"), the privacy policy, and the
-// about page.
+// Only real Korean articles: drop index/listing pages, privacy policy, and about page.
 const isRealKoArticle = (page: { slug?: string }) => {
   const slug = page.slug ?? ""
   return (
@@ -22,40 +17,45 @@ const isRealKoArticle = (page: { slug?: string }) => {
   )
 }
 
+const homeLandingBeforeBody = [
+  Component.ConditionalRender({
+    component: Component.HomeHero(),
+    condition: (page) => page.fileData.slug === "ko/index" || page.fileData.slug === "en/index",
+  }),
+  Component.ConditionalRender({
+    component: Component.HomeHeading(),
+    condition: (page) => page.fileData.slug === "index",
+  }),
+  Component.ConditionalRender({
+    component: Component.RecentNotes({
+      title: "최신 아티클",
+      limit: 6,
+      showTags: true,
+      filter: isRealKoArticle,
+    }),
+    condition: (page) => page.fileData.slug === "ko/index",
+  }),
+  Component.ConditionalRender({
+    component: Component.RecentNotes({
+      title: "Recent Posts (KO)",
+      limit: 6,
+      showTags: true,
+      filter: isRealKoArticle,
+    }),
+    condition: (page) => page.fileData.slug === "en/index",
+  }),
+]
+
 // components shared across all pages
 export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
   header: [],
   afterBody: [
     Component.ConditionalRender({
-      // Compact tag bar: only the main landing pages get it, not every article's
-      // sidebar - keeps it a "browse by topic" entry point rather than clutter
-      // repeated on every page.
-      component: Component.SidebarTags({ limit: 12 }),
-      condition: (page) => isHomePage(page.fileData.slug ?? ""),
+      component: Component.SidebarTags({ limit: 14 }),
+      condition: (page) => page.fileData.slug === "ko/index" || page.fileData.slug === "en/index",
     }),
     Component.PageNavigation(),
-    Component.ConditionalRender({
-      component: Component.RecentNotes({
-        title: "최근 글",
-        limit: 5,
-        showTags: false,
-        filter: isRealKoArticle,
-      }),
-      condition: (page) => page.fileData.slug === "index" || page.fileData.slug === "ko/index",
-    }),
-    Component.ConditionalRender({
-      // Translation is phase 2 (content/en/index.md) - no en/ articles exist yet, so
-      // this surfaces the same Korean articles as the ko/ home page's "최근 글" instead
-      // of rendering an empty list.
-      component: Component.RecentNotes({
-        title: "Recent Posts (KO)",
-        limit: 5,
-        showTags: false,
-        filter: isRealKoArticle,
-      }),
-      condition: (page) => page.fileData.slug === "en/index",
-    }),
   ],
   footer: Component.Footer({ links: {} }),
 }
@@ -63,10 +63,7 @@ export const sharedPageComponents: SharedLayout = {
 // components for pages that display a single page (e.g. a single note)
 export const defaultContentPageLayout: PageLayout = {
   beforeBody: [
-    Component.ConditionalRender({
-      component: Component.HomeHeading(),
-      condition: (page) => isHomePage(page.fileData.slug ?? ""),
-    }),
+    ...homeLandingBeforeBody,
     Component.ConditionalRender({
       component: Component.Breadcrumbs(),
       condition: (page) => !isHomePage(page.fileData.slug ?? ""),
@@ -93,19 +90,10 @@ export const defaultContentPageLayout: PageLayout = {
   ],
 }
 
-// components for pages that display lists of pages  (e.g. tags or folders)
-//
-// The ko/ and en/ language folders have a real content/<lang>/index.md, so
-// FolderPage (not ContentPage) renders their landing page through this
-// layout - the same isHomePage components-to-hide logic as
-// defaultContentPageLayout has to be repeated here or those two pages keep
-// the generic "SshCurity" article-title/breadcrumbs/reading-time header.
+// components for pages that display lists of pages (e.g. tags or folders)
 export const defaultListPageLayout: PageLayout = {
   beforeBody: [
-    Component.ConditionalRender({
-      component: Component.HomeHeading(),
-      condition: (page) => isHomePage(page.fileData.slug ?? ""),
-    }),
+    ...homeLandingBeforeBody,
     Component.ConditionalRender({
       component: Component.Breadcrumbs(),
       condition: (page) => !isHomePage(page.fileData.slug ?? ""),

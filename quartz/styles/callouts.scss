@@ -3,8 +3,9 @@
 
 .callout {
   border: 1px solid var(--border);
+  border-left: 3px solid var(--color);
   background-color: var(--bg);
-  border-radius: 5px;
+  border-radius: 8px;
   padding: 0 1rem;
   overflow-y: hidden;
   box-sizing: border-box;
@@ -36,23 +37,25 @@
 
   &[data-callout] {
     --color: var(--secondary);
-    --border: #448aff44;
-    --bg: #448aff10;
+    --border: color-mix(in srgb, var(--secondary) 28%, var(--lightgray));
+    --bg: color-mix(in srgb, var(--secondary) 5%, var(--light));
     --callout-icon: var(--callout-icon-note);
   }
 
-  &[data-callout="abstract"] {
+  &[data-callout="abstract"],
+  &[data-callout="summary"],
+  &[data-callout="tldr"] {
     --color: var(--secondary);
-    --border: #00b0ff44;
-    --bg: #00b0ff10;
+    --border: color-mix(in srgb, var(--secondary) 28%, var(--lightgray));
+    --bg: color-mix(in srgb, var(--secondary) 5%, var(--light));
     --callout-icon: var(--callout-icon-abstract);
   }
 
   &[data-callout="info"],
   &[data-callout="todo"] {
-    --color: var(--secondary);
-    --border: #00b8d444;
-    --bg: #00b8d410;
+    --color: var(--info, var(--secondary));
+    --border: color-mix(in srgb, var(--info, var(--secondary)) 28%, var(--lightgray));
+    --bg: color-mix(in srgb, var(--info, var(--secondary)) 6%, var(--light));
     --callout-icon: var(--callout-icon-info);
   }
 
@@ -60,40 +63,43 @@
     --callout-icon: var(--callout-icon-todo);
   }
 
-  &[data-callout="tip"] {
-    --color: var(--secondary);
-    --border: #00bfa544;
-    --bg: #00bfa510;
+  &[data-callout="tip"],
+  &[data-callout="hint"] {
+    --color: var(--ok, #15803d);
+    --border: color-mix(in srgb, var(--ok, #15803d) 28%, var(--lightgray));
+    --bg: color-mix(in srgb, var(--ok, #15803d) 6%, var(--light));
     --callout-icon: var(--callout-icon-tip);
   }
 
-  &[data-callout="success"] {
-    --color: var(--secondary);
-    --border: #09ad7144;
-    --bg: #09ad7110;
+  &[data-callout="success"],
+  &[data-callout="check"] {
+    --color: var(--ok, #15803d);
+    --border: color-mix(in srgb, var(--ok, #15803d) 28%, var(--lightgray));
+    --bg: color-mix(in srgb, var(--ok, #15803d) 6%, var(--light));
     --callout-icon: var(--callout-icon-success);
   }
 
   &[data-callout="question"] {
-    --color: var(--secondary);
-    --border: #dba64244;
-    --bg: #dba64210;
+    --color: var(--warn, #b45309);
+    --border: color-mix(in srgb, var(--warn, #b45309) 30%, var(--lightgray));
+    --bg: color-mix(in srgb, var(--warn, #b45309) 6%, var(--light));
     --callout-icon: var(--callout-icon-question);
   }
 
-  &[data-callout="warning"] {
-    --color: var(--secondary);
-    --border: #db894244;
-    --bg: #db894210;
+  &[data-callout="warning"],
+  &[data-callout="caution"] {
+    --color: var(--warn, #b45309);
+    --border: color-mix(in srgb, var(--warn, #b45309) 32%, var(--lightgray));
+    --bg: color-mix(in srgb, var(--warn, #b45309) 6%, var(--light));
     --callout-icon: var(--callout-icon-warning);
   }
 
   &[data-callout="failure"],
   &[data-callout="danger"],
   &[data-callout="bug"] {
-    --color: var(--secondary);
-    --border: #db424244;
-    --bg: #db424210;
+    --color: var(--bad, #b91c1c);
+    --border: color-mix(in srgb, var(--bad, #b91c1c) 32%, var(--lightgray));
+    --bg: color-mix(in srgb, var(--bad, #b91c1c) 6%, var(--light));
     --callout-icon: var(--callout-icon-failure);
   }
 
@@ -107,14 +113,15 @@
 
   &[data-callout="example"] {
     --color: var(--secondary);
-    --border: #7a43b544;
-    --bg: #7a43b510;
+    --border: color-mix(in srgb, var(--secondary) 28%, var(--lightgray));
+    --bg: color-mix(in srgb, var(--secondary) 5%, var(--light));
     --callout-icon: var(--callout-icon-example);
   }
 
   &[data-callout="quote"] {
-    --color: var(--secondary);
+    --color: var(--gray);
     --border: var(--lightgray);
+    --bg: var(--surface, var(--light));
     --callout-icon: var(--callout-icon-quote);
   }
 

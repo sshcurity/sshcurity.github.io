@@ -24,38 +24,82 @@ $hangul-range: U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7AF, U+D7B0-D7FF;
   unicode-range: $hangul-range;
 }
 
-// Doubled :root beats the theme variables Quartz injects.
+// ---------------------------------------------------------------------------
+// Extended SshCurity Design System Tokens — Theme C (Light) & Theme B (Dark)
+// Single source of truth mirrored by /security-issues/ and /CVE-PoC/
+// ---------------------------------------------------------------------------
 :root:root {
-  --titleFont: "Schibsted Grotesk", "D2Coding", system-ui, sans-serif;
-  --headerFont: "Schibsted Grotesk", "D2Coding", system-ui, sans-serif;
-  --bodyFont: "Source Sans Pro", "D2Coding", system-ui, sans-serif;
-  --codeFont: "IBM Plex Mono", "D2Coding", ui-monospace, monospace;
+  --titleFont: "Schibsted Grotesk", "D2Coding", system-ui, -apple-system, sans-serif;
+  --headerFont: "Schibsted Grotesk", "D2Coding", system-ui, -apple-system, sans-serif;
+  --bodyFont: "Source Sans Pro", "D2Coding", system-ui, -apple-system, sans-serif;
+  --codeFont: "IBM Plex Mono", "D2Coding", ui-monospace, SFMono-Regular, monospace;
+
+  // Theme C — Light Modern Tech extended surfaces
+  --surface: #f8fafc;
+  --surfaceSubtle: #f1f5f9;
+  --borderStrong: #b8c4d4;
+  --codeBg: #f5f7fa;
+  --codeHeaderBg: #ebf0f6;
+  --headerBg: rgba(255, 255, 255, 0.86);
+  --cardShadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --cardShadowHover: 0 4px 14px rgba(15, 23, 42, 0.07);
+
+  // Semantic accents
+  --ok: #15803d;
+  --warn: #b45309;
+  --bad: #b91c1c;
+  --info: #1d4ed8;
 }
 
-// put your custom CSS here!
+:root[saved-theme="dark"]:root {
+  // Theme B — Dark Engineer extended surfaces
+  --surface: #111722;
+  --surfaceSubtle: #17202e;
+  --borderStrong: #364964;
+  --codeBg: #0e141d;
+  --codeHeaderBg: #141d2b;
+  --headerBg: rgba(11, 15, 20, 0.84);
+  --cardShadow: none;
+  --cardShadowHover: 0 6px 20px rgba(0, 0, 0, 0.35);
+
+  // Semantic accents (dark)
+  --ok: #4ade80;
+  --warn: #fbbf24;
+  --bad: #f87171;
+  --info: #60a5fa;
+}
+
+// ---------------------------------------------------------------------------
+// Global Polish & Accessibility
+// ---------------------------------------------------------------------------
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
 
 a:hover {
-  color: var(--dark);
+  color: var(--tertiary);
 }
 
 a.internal.broken {
-  opacity: 0.8;
+  opacity: 0.72;
 }
 
 .page article li:has(> input[type="checkbox"]:checked) {
-  color: var(--darkgray);
+  color: var(--gray);
 }
 
 input[type="checkbox"] {
-  border-color: var(--darkgray);
+  border-color: var(--borderStrong);
 }
 
 pre > code > [data-line]::before {
-  color: var(--darkgray);
-  font-weight: 600;
+  color: var(--gray);
+  opacity: 0.65;
+  font-weight: 500;
 }
 
-:is(a, button, input, summary, [tabindex]):focus-visible {
+:is(a, button, input, select, summary, [tabindex]):focus-visible {
   outline: 2px solid var(--secondary) !important;
   outline-offset: 2px;
 }
@@ -65,71 +109,235 @@ pre > code > [data-line]::before {
   opacity: 1;
 }
 
-.page > #quartz-body .center > article {
-  font-size: 1.05rem;
-  line-height: 1.8;
+// ---------------------------------------------------------------------------
+// Desktop / Tablet Layout Grid Framing
+// ---------------------------------------------------------------------------
+.page {
+  max-width: 1520px;
+}
+
+@media all and (min-width: 1200px) {
+  .page > #quartz-body {
+    grid-template-columns: 290px minmax(0, 1fr) 270px;
+    column-gap: 2.25rem;
+    padding-inline: 1.5rem;
+
+    & .sidebar.left {
+      padding: 1.5rem 1.25rem 2rem 0;
+      border-right: 1px solid color-mix(in srgb, var(--lightgray) 70%, transparent);
+    }
+
+    & .sidebar.right {
+      padding: 1.5rem 0 2rem 1.25rem;
+      border-left: 1px solid color-mix(in srgb, var(--lightgray) 70%, transparent);
+    }
+
+    & .center {
+      max-width: 820px;
+      margin-inline: auto;
+      width: 100%;
+    }
+  }
+}
+
+@media (min-width: 801px) and (max-width: 1199px) {
+  .page > #quartz-body {
+    grid-template-columns: 280px minmax(0, 1fr) !important;
+    column-gap: 1.75rem;
+    padding-inline: 1.25rem;
+
+    & .sidebar.left {
+      padding: 1.25rem 1rem 2rem 0;
+      border-right: 1px solid color-mix(in srgb, var(--lightgray) 70%, transparent);
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Article Header & Editorial Typography
+// ---------------------------------------------------------------------------
+.page-header {
+  .article-title {
+    margin: 0.35rem 0 0 0;
+    font-family: var(--titleFont);
+    font-size: clamp(1.7rem, 2.5vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.24;
+    letter-spacing: -0.025em;
+    color: var(--dark);
+    word-break: keep-all;
+  }
+}
+
+.page > #quartz-body .center > article,
+.page > #quartz-body .center > .popover-hint > article {
+  font-size: 1.03rem;
+  line-height: 1.82;
+  color: var(--darkgray);
 
   p,
   li {
-    line-height: 1.8;
+    line-height: 1.82;
     word-break: keep-all;
     overflow-wrap: anywhere;
   }
 
   p {
-    margin-block: 1.1rem;
+    margin-block: 1.15rem;
+  }
+
+  ul,
+  ol {
+    padding-left: 1.4rem;
+    margin-block: 0.9rem;
+
+    li {
+      margin-block: 0.32rem;
+    }
   }
 
   h2 {
-    margin-top: 2.5rem;
-    padding-top: 1rem;
+    margin-top: 2.75rem;
+    margin-bottom: 0.95rem;
+    padding-top: 1.25rem;
     border-top: 1px solid var(--lightgray);
+    font-size: 1.38rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.32;
+    color: var(--dark);
   }
 
-  h3,
+  h3 {
+    margin-top: 2.1rem;
+    margin-bottom: 0.7rem;
+    font-size: 1.14rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.38;
+    color: var(--dark);
+  }
+
   h4,
   h5,
   h6 {
-    margin-top: 2rem;
+    margin-top: 1.65rem;
+    margin-bottom: 0.55rem;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--dark);
   }
 
   :is(h2, h3, h4, h5, h6) {
-    scroll-margin-top: 1rem;
+    scroll-margin-top: calc(var(--topbar-height, 3.6rem) + 1.25rem);
   }
 
-  a:not(.tag-link) {
+  a:not(.tag-link):not(.track-card):not(.recent-card) {
+    color: var(--secondary);
     text-decoration-line: underline;
-    text-decoration-thickness: 0.08em;
-    text-underline-offset: 0.16em;
+    text-decoration-color: color-mix(in srgb, var(--secondary) 38%, transparent);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+    transition:
+      color 0.15s ease,
+      text-decoration-color 0.15s ease,
+      background-color 0.15s ease;
+
+    &:hover {
+      color: var(--tertiary);
+      text-decoration-color: var(--tertiary);
+    }
+
+    &.internal {
+      background-color: transparent;
+      padding: 0 0.05rem;
+      border-radius: 4px;
+
+      &:hover {
+        background-color: var(--highlight);
+      }
+    }
+  }
+
+  blockquote:not(.callout) {
+    margin: 1.4rem 0;
+    padding: 0.85rem 1.15rem;
+    border-left: 3px solid var(--secondary);
+    border-radius: 0 8px 8px 0;
+    background-color: var(--surface);
+    color: var(--darkgray);
+
+    > :first-child {
+      margin-top: 0;
+    }
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  // Collapsible <details> blocks (e.g. home Mermaid map)
+  details {
+    margin-block: 1.25rem;
+    border: 1px solid var(--lightgray);
+    border-radius: 10px;
+    background-color: var(--surface);
+    overflow: hidden;
+
+    > summary {
+      cursor: pointer;
+      padding: 0.75rem 1rem;
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: var(--dark);
+      user-select: none;
+      transition: background-color 0.15s ease;
+
+      &:hover {
+        background-color: var(--surfaceSubtle);
+      }
+    }
+
+    &[open] > summary {
+      border-bottom: 1px solid var(--lightgray);
+    }
+
+    > :not(summary) {
+      margin-inline: 1rem;
+    }
   }
 
   .table-container :is(th, td) {
-    line-height: 1.5;
+    line-height: 1.55;
   }
 
-  // 콜아웃(5초 핵심 요약·한 줄 비유 등) 내부 상하 여백 및 줄간격 압축
+  // Editorial callouts
   .callout {
-    padding: 0.55rem 0.9rem;
-    margin-block: 0.75rem;
+    padding: 0.75rem 1.05rem;
+    margin-block: 1.25rem;
+    border-radius: 9px;
 
     .callout-title {
-      padding: 0 0 0.25rem 0;
+      padding: 0 0 0.35rem 0;
       align-items: center;
-      font-size: 0.98rem;
+      font-size: 0.95rem;
+      font-weight: 700;
       line-height: 1.4;
     }
 
     .callout-content {
+      font-size: 0.96rem;
+
       p,
       ul,
       ol {
-        margin-block: 0.2rem;
-        line-height: 1.55;
+        margin-block: 0.3rem;
+        line-height: 1.65;
       }
 
       li {
-        line-height: 1.55;
-        margin-block: 0.1rem;
+        line-height: 1.65;
+        margin-block: 0.18rem;
       }
 
       > :last-child {
@@ -139,6 +347,195 @@ pre > code > [data-line]::before {
   }
 }
 
+// ---------------------------------------------------------------------------
+// Code Blocks, Inline Code & Mermaid Containers
+// ---------------------------------------------------------------------------
+pre {
+  background-color: var(--codeBg);
+  border: 1px solid var(--lightgray);
+  border-radius: 10px;
+  padding: 0;
+  margin-block: 1.35rem;
+  overflow: hidden;
+
+  &.has-code-header > code {
+    padding: 0.85rem 0;
+  }
+
+  &:has(> code.mermaid) {
+    border: 1px solid var(--lightgray);
+    background-color: var(--codeBg);
+    padding: 1.15rem 0.9rem;
+    border-radius: 10px;
+  }
+
+  & > code {
+    font-size: 0.855rem;
+    line-height: 1.65;
+    padding: 0.85rem 0;
+    overflow-x: auto;
+
+    & > [data-line] {
+      padding-inline: 0.95rem;
+    }
+  }
+}
+
+figure[data-rehype-pretty-code-figure] {
+  margin-block: 1.35rem;
+
+  & > [data-rehype-pretty-code-title] {
+    font-family: var(--codeFont);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.35rem 0.85rem;
+    border: 1px solid var(--lightgray);
+    border-bottom: none;
+    background-color: var(--codeHeaderBg);
+    border-radius: 10px 10px 0 0;
+    margin-bottom: 0;
+    color: var(--darkgray);
+    width: auto;
+  }
+
+  & > [data-rehype-pretty-code-title] + pre {
+    margin-top: 0;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+  }
+}
+
+// Inline code
+article :not(pre) > code {
+  font-size: 0.85em;
+  padding: 0.12rem 0.38rem;
+  border-radius: 5px;
+  background-color: var(--surfaceSubtle);
+  border: 1px solid color-mix(in srgb, var(--lightgray) 80%, transparent);
+  color: var(--dark);
+}
+
+// ---------------------------------------------------------------------------
+// Tables
+// ---------------------------------------------------------------------------
+.table-container {
+  margin-block: 1.45rem;
+  border: 1px solid var(--lightgray);
+  border-radius: 10px;
+  background-color: var(--light);
+  overflow-x: auto;
+
+  & > table {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    font-size: 0.93rem;
+    border-collapse: collapse;
+
+    th,
+    td {
+      min-width: 6rem;
+      padding: 0.65rem 0.9rem;
+      vertical-align: top;
+      border-bottom: 1px solid var(--lightgray);
+    }
+
+    th {
+      background-color: var(--surfaceSubtle);
+      color: var(--dark);
+      font-weight: 700;
+      font-size: 0.86rem;
+      border-bottom: 1px solid var(--borderStrong);
+      white-space: nowrap;
+    }
+
+    tbody tr {
+      transition: background-color 0.12s ease;
+
+      &:nth-child(even) {
+        background-color: color-mix(in srgb, var(--surface) 70%, transparent);
+      }
+
+      &:hover {
+        background-color: var(--highlight);
+      }
+
+      &:last-child td {
+        border-bottom: none;
+      }
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Folder & Tag Listing Cards
+// ---------------------------------------------------------------------------
+li.section-li {
+  margin-bottom: 0.65rem;
+  padding: 0.95rem 1.1rem;
+  border: 1px solid var(--lightgray);
+  border-radius: 10px;
+  background-color: var(--surface);
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+
+  &:hover {
+    border-color: var(--secondary);
+    background-color: var(--light);
+    transform: translateY(-1px);
+    box-shadow: var(--cardShadowHover);
+  }
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  & > .section {
+    grid-template-columns: 7.5em minmax(0, 2fr) minmax(0, 1fr);
+    column-gap: 1rem;
+    align-items: baseline;
+
+    & .meta {
+      font-family: var(--codeFont);
+      font-size: 0.82rem;
+      color: var(--gray);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    & > .desc > h3 {
+      font-size: 0.98rem;
+      line-height: 1.4;
+
+      & > a {
+        color: var(--dark);
+
+        &:hover {
+          color: var(--secondary);
+        }
+      }
+    }
+
+    & > .tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.3rem;
+      align-self: start;
+
+      & > li {
+        margin: 0;
+      }
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Responsive Breakpoints & Overflow Protection
+// ---------------------------------------------------------------------------
 @media (max-width: 800px) {
   html,
   body,
@@ -153,15 +550,24 @@ pre > code > [data-line]::before {
 
   #quartz-body {
     width: 100%;
-    padding-inline: 0.75rem !important;
+    padding-inline: 0.85rem !important;
+  }
+
+  .page > #quartz-body {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .page-header .article-title {
+    font-size: 1.55rem;
+    line-height: 1.28;
   }
 
   article {
     overflow-wrap: anywhere;
 
     > h1 {
-      font-size: 1.65rem !important;
-      line-height: 1.25;
+      font-size: 1.55rem !important;
+      line-height: 1.28;
     }
 
     img,
@@ -179,207 +585,33 @@ pre > code > [data-line]::before {
     -webkit-overflow-scrolling: touch;
   }
 
-  .table-container > table {
-    margin: 0.75rem 0;
-  }
-
-  // 브레드크럼 마지막 항목(현재 글)이 바로 아래 H1과 같은 텍스트를 반복해
-  // 좁은 화면에서 줄바꿈까지 되며 공간을 많이 차지하던 문제 — 모바일에서는 생략
-  .breadcrumb-container .breadcrumb-element:last-child {
-    display: none;
-  }
-}
-
-// ---------------------------------------------------------------------------
-// 디자인 정리: 코드 블록 · 표 · 글 목록 · 사이드바 · 모바일 가로 넘침
-// ---------------------------------------------------------------------------
-
-// 코드 블록: 본문과 구분되는 배경·여백, 읽기 쉬운 줄간격
-pre {
-  background-color: var(--codeBg);
-  border-color: var(--lightgray);
-  border-radius: 8px;
-
-  & > code {
-    font-size: 0.86rem;
-    line-height: 1.6;
-    padding: 0.75rem 0;
-
-    & > [data-line] {
-      padding-inline: 0.75rem;
-    }
-  }
-}
-
-:root {
-  --codeBg: #f3f4f6;
-}
-
-:root[saved-theme="dark"] {
-  --codeBg: #0f1620;
-}
-
-// 인라인 코드: 본문 글자 크기와 균형
-article :not(pre) > code {
-  font-size: 0.86em;
-  padding: 0.08rem 0.3rem;
-  border-radius: 4px;
-}
-
-// 표: 헤더 구분, 줄무늬, 좁은 열이 한 글자씩 끊기지 않도록 최소폭
-.table-container {
-  margin-block: 1.25rem;
-  border: 1px solid var(--lightgray);
-  border-radius: 8px;
-
-  & > table {
-    margin: 0;
-    width: 100%;
-    font-size: 0.95rem;
-
-    th,
-    td {
-      min-width: 6rem;
-      padding: 0.55rem 0.8rem;
-      vertical-align: top;
-    }
-
-    th {
-      background-color: var(--codeBg);
-      color: var(--dark);
-      border-bottom: 1px solid var(--gray);
-      white-space: nowrap;
-    }
-
-    tbody tr:nth-child(even) {
-      background-color: color-mix(in srgb, var(--lightgray) 35%, transparent);
-    }
-  }
-}
-
-// 폴더·태그 목록 카드: 구분선 목록 대신 여백이 있는 카드로, 호버 시 강조색 테두리
-li.section-li {
-  margin-bottom: 0.6rem;
-  padding: 0.9rem 1rem;
-  border: 1px solid var(--lightgray);
-  border-radius: 10px;
-  transition:
-    border-color 0.15s ease,
-    background-color 0.15s ease;
-
-  &:hover {
-    border-color: var(--secondary);
-    background-color: var(--highlight);
-  }
-
-  &:last-child {
-    margin-bottom: 0;
-  }
-
-  & > .section {
-    grid-template-columns: 7.5em minmax(0, 2fr) minmax(0, 1fr);
-    column-gap: 1rem;
-    align-items: baseline;
-
-    & .meta {
-      font-size: 0.9rem;
-      color: var(--gray);
-      white-space: nowrap;
-    }
-
-    & > .desc > h3 {
-      line-height: 1.4;
-    }
-
-    & > .tags {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: 0.3rem;
-      align-self: start;
-
-      & > li {
-        margin: 0;
-      }
-    }
-  }
-}
-
-// 최근 글 카드: 폴더·태그 목록(section-li)과 같은 카드 외관으로 통일
-li.recent-li {
-  margin-bottom: 0.6rem;
-  padding: 0.9rem 1rem;
-  border: 1px solid var(--lightgray);
-  border-radius: 10px;
-  transition:
-    border-color 0.15s ease,
-    background-color 0.15s ease;
-
-  &:hover {
-    border-color: var(--secondary);
-    background-color: var(--highlight);
-  }
-
-  &:last-child {
-    margin-bottom: 0;
-  }
-
-  & .section > .desc > h3 {
-    margin: 0;
-    line-height: 1.4;
-  }
-
-  & .section > .meta {
-    font-size: 0.9rem;
-    color: var(--gray);
-  }
-}
-
-// 태블릿(800~1200px): 본문 열이 내용 폭만큼 늘어나 오른쪽이 잘리던 문제 방지
-@media (min-width: 800px) and (max-width: 1200px) {
-  .page > #quartz-body {
-    grid-template-columns: 320px minmax(0, 1fr) !important;
-  }
-}
-
-@media (max-width: 800px) {
-  // 그리드 열이 내용 폭만큼 늘어나 화면보다 넓어지던 문제(가로 스크롤) 방지
-  .page > #quartz-body {
-    grid-template-columns: minmax(0, 1fr) !important;
-  }
-
-  // 모바일 탐색기 오버레이: 사이드바 패딩만큼 오른쪽으로 밀려 페이지 폭을 넘던 문제
-  .explorer .explorer-content {
-    position: fixed;
-    padding-inline: 0.75rem;
-  }
-
   pre > code {
     font-size: 0.8rem;
   }
 
   .table-container > table {
-    font-size: 0.88rem;
+    font-size: 0.86rem;
 
     th,
     td {
-      padding: 0.45rem 0.6rem;
+      padding: 0.5rem 0.65rem;
     }
+  }
+
+  .breadcrumb-container .breadcrumb-element:last-child {
+    display: none;
   }
 
   li.section-li > .section {
     grid-template-columns: 1fr;
-    row-gap: 0.15rem;
+    row-gap: 0.2rem;
 
-    // 원래 테마처럼 모바일 목록에서는 태그 숨김 (위의 display:flex 가 덮어쓰지 않게)
     & > .tags {
       display: none;
     }
   }
 }
 
-// 좁은 2단 레이아웃(본문 폭이 좁은 태블릿·가로 모드 휴대폰): 태그 열이 제목을
-// 압박하고 태그가 단어 중간에서 끊기므로, 모바일처럼 태그를 숨기고 제목에 폭을 줌
 @media (min-width: 801px) and (max-width: 1000px) {
   li.section-li > .section {
     grid-template-columns: 7.5em minmax(0, 1fr);
@@ -390,40 +622,27 @@ li.recent-li {
   }
 }
 
-// 가로 모드 휴대폰·낮은 창(높이 600px 이하, 2단 레이아웃): 사이드바가 화면 높이에
-// 고정(sticky, 100vh)되어 탐색기 목록이 보이지 않던 문제 — 고정을 풀고 스크롤에 맡김
-// (위 여백은 $topSpacing 기본값으로 이미 충분히 축소되어 있어 별도 조정 불필요)
 @media (min-width: 801px) and (max-height: 600px) {
-  .page > #quartz-body {
-    & .sidebar {
-      position: static;
-      height: auto;
-    }
+  .page > #quartz-body .sidebar {
+    position: static;
+    height: auto;
   }
 }
 
-// 터치 기기: 아이콘 버튼·브레드크럼 터치 영역을 24px 이상으로
 @media (pointer: coarse) {
-  .darkmode {
-    width: 40px;
-    height: 40px;
-  }
-
+  .darkmode,
   .readermode {
-    width: 32px;
-
-    & svg {
-      left: 6px;
-    }
+    width: 38px;
+    height: 38px;
   }
 
   .breadcrumb-element a {
     display: inline-block;
-    padding-block: 0.3rem;
+    padding-block: 0.25rem;
   }
 
   button.desktop-explorer {
-    min-height: 32px;
+    min-height: 34px;
   }
 
   details.toc summary {

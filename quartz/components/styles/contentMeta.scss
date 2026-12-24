@@ -1,13 +1,22 @@
 .content-meta {
-  margin-top: 0;
-  color: var(--darkgray);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.6rem 0 0.85rem 0;
+  font-family: var(--codeFont);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--gray);
 
   &[show-comma="true"] {
     > *:not(:last-child) {
-      margin-right: 8px;
+      margin-right: 0.15rem;
 
       &::after {
-        content: ",";
+        content: "·";
+        margin-left: 0.55rem;
+        color: var(--borderStrong, var(--lightgray));
       }
     }
   }

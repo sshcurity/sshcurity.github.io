@@ -4,20 +4,44 @@
   flex-direction: column;
 
   & > h3 {
-    font-size: 1rem;
-    margin: 0;
+    font-family: var(--codeFont);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin: 0 0 0.45rem 0;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid var(--lightgray);
   }
 
   & > ul.overflow {
     list-style: none;
     padding: 0;
-    margin: 0.5rem 0;
+    margin: 0.35rem 0;
     max-height: calc(100% - 2rem);
     overscroll-behavior: contain;
 
     & > li {
+      margin: 0.15rem 0;
+
       & > a {
+        display: block;
         background-color: transparent;
+        color: var(--darkgray);
+        font-size: 0.83rem;
+        font-weight: 500;
+        line-height: 1.42;
+        padding: 0.25rem 0.45rem;
+        border-radius: 6px;
+        transition:
+          color 0.14s ease,
+          background-color 0.14s ease;
+
+        &:hover {
+          color: var(--secondary);
+          background-color: var(--surfaceSubtle, var(--highlight));
+        }
       }
     }
   }

@@ -42,6 +42,9 @@ function setupToc() {
     activeLink = current?.link
     activeLink?.classList.add("active")
     activeLink?.setAttribute("aria-current", "location")
+    if (activeLink) {
+      activeLink.scrollIntoView({ block: "nearest", inline: "nearest" })
+    }
   }
 
   updateActiveHeading()

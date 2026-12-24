@@ -1,29 +1,45 @@
 .page-navigation {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 1rem;
-  margin: 1.5rem 0;
+  gap: 0.85rem;
+  margin: 2rem 0 1.5rem;
 
   .page-navigation-link {
     display: flex;
     flex-direction: column;
     gap: 0.35rem;
     min-width: 0;
-    padding: 0.9rem 1rem;
+    padding: 0.95rem 1.1rem;
     border: 1px solid var(--lightgray);
-    border-radius: 0.5rem;
+    border-radius: 10px;
+    background-color: var(--surface, var(--light));
+    color: var(--dark);
+    font-weight: 600;
+    font-size: 0.92rem;
+    line-height: 1.4;
     overflow-wrap: anywhere;
     text-decoration: none;
+    transition:
+      border-color 0.15s ease,
+      background-color 0.15s ease,
+      color 0.15s ease,
+      transform 0.15s ease;
 
     &:hover,
     &:focus-visible {
       border-color: var(--secondary);
+      background-color: var(--light);
+      color: var(--secondary);
+      transform: translateY(-1px);
     }
   }
 
   .page-navigation-direction {
+    font-family: var(--codeFont);
     color: var(--gray);
-    font-size: 0.85rem;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
   }
 
   .next {

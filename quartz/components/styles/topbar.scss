@@ -1,17 +1,12 @@
 @use "../../styles/variables.scss" as *;
 
 :root {
-  --topbar-height: 3.25rem;
+  --topbar-height: 3.6rem;
 }
 
 @media all and ($mobile) {
   :root {
-    // Nav drops to its own full-width row below the logo/actions row at this
-    // width (see .topbar-nav order below). This is only the first-paint
-    // fallback - topbar.inline.ts measures the actual rendered height and
-    // overwrites this on load/resize, so it stays correct even if the nav
-    // labels wrap differently than expected.
-    --topbar-height: 5.5rem;
+    --topbar-height: 6.25rem;
   }
 }
 
@@ -21,44 +16,98 @@
   left: 0;
   right: 0;
   z-index: 40;
+  margin: 0;
+  display: block;
+  box-sizing: border-box;
+  background-color: var(--headerBg, rgba(255, 255, 255, 0.88));
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  border-bottom: 1px solid var(--lightgray);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.topbar-inner {
+  max-width: 1520px;
+  margin: 0 auto;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   justify-content: space-between;
-  row-gap: 0.4rem;
   column-gap: 0.75rem;
+  row-gap: 0;
+  min-height: 3.55rem;
+  padding-inline: 1.5rem;
   box-sizing: border-box;
-  min-height: var(--topbar-height);
-  padding-inline: 1rem;
-  padding-block: 0.5rem;
-  background-color: var(--light);
-  border-bottom: 1px solid var(--lightgray);
 }
 
-.topbar-logo {
-  font-family: var(--titleFont);
-  font-weight: 700;
-  font-size: 1.05rem;
-  letter-spacing: 0.01em;
-  color: var(--dark);
-  text-decoration: none;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.topbar-brand-group {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
   flex-shrink: 0;
 }
 
-.topbar-logo:hover {
-  color: var(--secondary);
+.topbar-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--titleFont);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.025em;
+  color: var(--dark);
+  text-decoration: none;
+  white-space: nowrap;
+  padding-block: 0.25rem;
+  border-radius: 8px;
+  transition: color 0.15s ease;
+
+  &:hover {
+    color: var(--secondary);
+
+    .topbar-mark {
+      border-color: var(--secondary);
+      color: var(--secondary);
+      background-color: var(--highlight);
+    }
+  }
 }
 
-// Fills the space between the logo and the actions cluster on desktop/tablet.
-// On mobile there isn't room for three nav links plus the action icons on one
-// line, so the nav wraps onto its own full-width row instead (order below).
+.topbar-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background-color: var(--surfaceSubtle, var(--highlight));
+  border: 1px solid var(--lightgray);
+  color: var(--secondary);
+  flex-shrink: 0;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.topbar-wordmark {
+  line-height: 1;
+}
+
+.topbar-divider {
+  display: inline-block;
+  width: 1px;
+  height: 1.25rem;
+  background-color: var(--lightgray);
+  flex-shrink: 0;
+}
+
 .topbar-nav {
   display: flex;
   align-items: center;
-  gap: 1.1rem;
+  gap: 0.2rem;
   min-width: 0;
   flex: 1 1 auto;
   overflow-x: auto;
@@ -71,74 +120,159 @@
 }
 
 .topbar-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
   flex-shrink: 0;
+  height: 2.15rem;
+  padding: 0 0.75rem;
+  border-radius: 7px;
   color: var(--darkgray);
-  font-size: 0.88rem;
-  font-weight: 600;
+  font-family: var(--bodyFont);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
   text-decoration: none;
   white-space: nowrap;
-}
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
 
-.topbar-nav-link:hover {
-  color: var(--secondary);
+  &:hover {
+    color: var(--dark);
+    background-color: var(--surfaceSubtle, var(--highlight));
+  }
+
+  &.active {
+    color: var(--secondary);
+    background-color: var(--highlight);
+    font-weight: 600;
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0.65rem;
+      right: 0.65rem;
+      bottom: -0.7rem;
+      height: 2px;
+      border-radius: 2px 2px 0 0;
+      background-color: var(--secondary);
+    }
+  }
 }
 
 .topbar-actions {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.45rem;
   flex-shrink: 0;
 }
 
-// Bump hit areas to the ~24px minimum recommended touch target size; these
-// components are only used here, so scope the size bump to the topbar
-// rather than widening them everywhere they could theoretically appear.
-.topbar .readermode {
-  width: 24px;
+.topbar-ctrl-sep {
+  display: inline-block;
+  width: 1px;
+  height: 1.1rem;
+  background-color: var(--lightgray);
+  margin-inline: 0.15rem;
+  flex-shrink: 0;
 }
 
-.topbar .lang-switch a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 24px;
-  box-sizing: border-box;
+// Reading progress indicator pinned to the bottom edge of the fixed header
+.reading-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: transparent;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.reading-progress-bar {
+  height: 100%;
+  width: 0%;
+  background-color: var(--secondary);
+  transform-origin: left center;
+  transition: width 80ms linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reading-progress-bar {
+    transition: none;
+  }
 }
 
 @media all and ($mobile) {
-  .topbar-logo {
+  .topbar-inner {
+    padding-inline: 0.85rem;
+    padding-block: 0;
+    min-height: 0;
+    column-gap: 0.5rem;
+  }
+
+  .topbar-brand-group {
     order: 1;
+    height: 3.25rem;
+    gap: 0;
+  }
+
+  .topbar-divider,
+  .topbar-ctrl-sep {
+    display: none;
   }
 
   .topbar-actions {
     order: 2;
+    height: 3.25rem;
+    gap: 0.3rem;
+  }
+
+  .topbar .readermode {
+    display: none;
   }
 
   .topbar-nav {
     order: 3;
     flex: 1 1 100%;
-    justify-content: space-between;
-    overflow-x: visible;
-    gap: 0.5rem;
-    padding-top: 0.4rem;
+    margin-inline: -0.85rem;
+    padding: 0.4rem 0.85rem;
+    gap: 0.25rem;
     border-top: 1px solid var(--lightgray);
+    justify-content: flex-start;
   }
 
   .topbar-nav-link {
-    font-size: 0.82rem;
+    height: 1.95rem;
+    padding: 0 0.6rem;
+    font-size: 0.8rem;
+
+    &.active::after {
+      bottom: -0.4rem;
+      left: 0.5rem;
+      right: 0.5rem;
+    }
   }
 
-  // The search button's label text is the button's only accessible name;
-  // keep it in the DOM (and in the a11y tree) even once hidden visually.
   .topbar .search {
     max-width: none;
   }
 
   .topbar .search > .search-button {
-    padding-right: 0;
-    width: auto;
+    padding: 0;
+    width: 34px;
+    min-width: 0;
+    height: 34px;
+    justify-content: center;
+    border-color: transparent;
+    background-color: transparent;
 
-    & > p {
+    &:hover {
+      background-color: var(--surfaceSubtle, var(--highlight));
+    }
+
+    & > p,
+    & > .search-shortcut {
       position: absolute;
       width: 1px;
       height: 1px;
@@ -152,17 +286,12 @@
   }
 }
 
-// Push the whole page down below the fixed bar, and keep the sticky
-// sidebars (desktop/tablet) from tucking in behind it - see base.scss's
-// `.sidebar { top: var(--topbar-height) }`.
+// Offset page flow and sticky sidebars below the fixed TopBar
 body {
   padding-top: var(--topbar-height);
 }
 
 @media all and (max-width: 800px) {
-  // the mobile explorer bar re-enables position:sticky with top:0 inherited
-  // from the desktop rule — offset it so it docks under the topbar instead
-  // of behind it.
   .page > #quartz-body .sidebar.left:has(.explorer) {
     top: var(--topbar-height);
   }

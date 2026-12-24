@@ -93,12 +93,15 @@ export default ((userOpts?: Partial<Options>) => {
           class="explorer-toggle mobile-explorer hide-until-loaded"
           data-mobile={true}
           aria-controls={id}
+          aria-label={lang === "en" ? "Toggle track navigation" : "학습 트랙 탐색 열기"}
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
+            width="18"
+            height="18"
             viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
             stroke-width="2"
             stroke-linecap="round"
             stroke-linejoin="round"
@@ -108,6 +111,9 @@ export default ((userOpts?: Partial<Options>) => {
             <line x1="4" x2="20" y1="6" y2="6" />
             <line x1="4" x2="20" y1="18" y2="18" />
           </svg>
+          <span class="mobile-explorer-label">
+            {lang === "en" ? "Tracks & Index" : "학습 트랙 · 목록"}
+          </span>
         </button>
         <button
           type="button"

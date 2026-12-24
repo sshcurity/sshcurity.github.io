@@ -1,22 +1,37 @@
 .breadcrumb-container {
-  margin: 0;
-  margin-top: 0.75rem;
+  margin: 0.25rem 0 0.65rem 0;
   padding: 0;
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--codeFont);
+  font-size: 0.78rem;
+  color: var(--gray);
 }
 
 .breadcrumb-element {
-  p {
-    margin: 0;
-    margin-left: 0.5rem;
-    padding: 0;
-    line-height: normal;
-  }
   display: flex;
   flex-direction: row;
   align-items: center;
-  justify-content: center;
+
+  a {
+    color: var(--gray);
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.15s ease;
+
+    &:hover {
+      color: var(--secondary);
+    }
+  }
+
+  p {
+    margin: 0 0 0 0.35rem;
+    padding: 0;
+    line-height: normal;
+    color: var(--borderStrong, var(--lightgray));
+    font-size: 0.72rem;
+  }
 }

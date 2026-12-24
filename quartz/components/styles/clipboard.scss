@@ -1,35 +1,108 @@
-.clipboard-button {
+// Floating clipboard button (used for Mermaid blocks)
+.clipboard-button:not(.code-copy-btn) {
   position: absolute;
-  display: flex;
-  float: right;
-  right: 0;
-  padding: 0.4rem;
-  margin: 0.3rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  right: 0.4rem;
+  top: 0.4rem;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  margin: 0;
   color: var(--darkgray);
-  border-color: var(--dark);
   background-color: var(--light);
-  border: 1px solid;
-  border-radius: 5px;
-  opacity: 0;
-  transition: 0.2s;
+  border: 1px solid var(--lightgray);
+  border-radius: 6px;
+  opacity: 0.78;
+  transition:
+    opacity 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
 
   & > svg {
-    fill: currentColor;
+    stroke: currentColor;
+    fill: none;
   }
 
   &:hover {
     cursor: pointer;
+    opacity: 1;
     border-color: var(--secondary);
+    color: var(--secondary);
   }
 
-  &:focus {
-    outline: 0;
+  &.copied {
+    color: var(--ok, #15803d);
+    border-color: var(--ok, #15803d);
   }
 }
 
-pre {
-  &:hover > .clipboard-button {
+pre:hover > .clipboard-button:not(.code-copy-btn) {
+  opacity: 1;
+}
+
+// Integrated code block header bar (all non-Mermaid <pre> blocks)
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.4rem 0.75rem 0.4rem 0.9rem;
+  background-color: var(--codeHeaderBg, var(--surfaceSubtle));
+  border-bottom: 1px solid var(--lightgray);
+  user-select: none;
+}
+
+.code-lang {
+  font-family: var(--codeFont);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--gray);
+  line-height: 1;
+}
+
+.clipboard-button.code-copy-btn {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.22rem 0.55rem;
+  margin: 0;
+  border-radius: 6px;
+  border: 1px solid var(--lightgray);
+  background-color: var(--light);
+  color: var(--darkgray);
+  font-family: var(--codeFont);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.2;
+  opacity: 0.88;
+  cursor: pointer;
+  transition:
+    opacity 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    background-color 0.15s ease;
+
+  & > svg {
+    stroke: currentColor;
+    fill: none;
+    flex-shrink: 0;
+  }
+
+  &:hover {
     opacity: 1;
-    transition: 0.2s;
+    border-color: var(--secondary);
+    color: var(--secondary);
+    background-color: var(--highlight);
+  }
+
+  &.copied {
+    opacity: 1;
+    color: var(--ok, #15803d);
+    border-color: var(--ok, #15803d);
   }
 }

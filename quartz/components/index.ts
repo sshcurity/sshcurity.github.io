@@ -4,6 +4,7 @@ import FolderContent from "./pages/FolderContent"
 import NotFound from "./pages/404"
 import ArticleTitle from "./ArticleTitle"
 import HomeHeading from "./HomeHeading"
+import HomeHero from "./HomeHero"
 import Darkmode from "./Darkmode"
 import ReaderMode from "./ReaderMode"
 import Head from "./Head"
@@ -34,6 +35,7 @@ import TopBar from "./TopBar"
 export {
   ArticleTitle,
   HomeHeading,
+  HomeHero,
   Content,
   TagContent,
   FolderContent,

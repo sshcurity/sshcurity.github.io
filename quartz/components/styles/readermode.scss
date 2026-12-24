@@ -2,26 +2,43 @@
   cursor: pointer;
   padding: 0;
   position: relative;
-  background: none;
-  border: none;
-  width: 20px;
-  height: 32px;
+  background: transparent;
+  border: 1px solid transparent;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
   margin: 0;
-  text-align: inherit;
   flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--darkgray);
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+
+  &:hover {
+    background-color: var(--surfaceSubtle, var(--highlight));
+    border-color: var(--lightgray);
+    color: var(--dark);
+  }
 
   & svg {
-    position: absolute;
-    width: 20px;
-    height: 20px;
-    top: calc(50% - 10px);
-    fill: var(--darkgray);
-    stroke: var(--darkgray);
-    transition: opacity 0.1s ease;
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    fill: none;
   }
 }
 
 :root[reader-mode="on"] {
+  & .readermode {
+    background-color: var(--highlight);
+    border-color: var(--secondary);
+    color: var(--secondary);
+  }
+
   & .sidebar.left,
   & .sidebar.right {
     opacity: 0;

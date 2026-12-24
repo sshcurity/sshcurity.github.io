@@ -143,7 +143,7 @@ const HomeHero: QuartzComponent = ({ fileData, allFiles, cfg }: QuartzComponentP
             <span class="hero-stat-sep" aria-hidden="true" />
             <div class="hero-stat">
               <strong>4-Step</strong>
-              <span>{isEn ? "Principle → Defense" : "원리 → 진단 → 방어"}</span>
+              <span>{isEn ? "Theory → Attack → Audit → Defense" : "원리 → 공격 → 진단 → 방어"}</span>
             </div>
           </div>
 

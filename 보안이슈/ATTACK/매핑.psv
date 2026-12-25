@@ -1153,3 +1153,12 @@ D20261224-koces-smartrpa-breach|TA0001|T1078|확인|언론 경유 KOCES 공지 �
 D20261224-koces-smartrpa-breach|TA0009|T1213|확인|언론 경유 KOCES 공지 확인: 스마트RPA 시스템에서 가맹점 고객번호·이름·휴대전화번호·암호화 신용카드번호(복호화 함수 함께 실행) 및 일부 제휴 병원 환자 정보 유출
 D20261224-homeplus-employee-breach|TA0009|T1213|확인|언론 경유 홈플러스 안내 확인: 사내 정보시스템 외부 불법 접근으로 현직 임직원 약 8,600~8,700명의 성명·생년월일·휴대전화번호·해시 UID·암호화 비밀번호 유출
 D20261224-mofa-consular-callcenter-breach|TA0009|T1213|확인|언론 경유 외교부 발표 확인: 영사안전콜센터 SNS 상담시스템 외부 침입으로 전·현직 상담관 등 직원 약 210명의 성명·아이디·암호화 비밀번호·전화번호·이메일 유출
+D20261225-papercut-ng-mf-zeroday-ai|TA0001|T1190|확인|PaperCut 공식 공지 확인: 인터넷에 노출된 PaperCut NG/MF 애플리케이션 서버를 노린 AI 생성 다단계 제로데이 표적 공격 악용(12/29 패치 배포 전 세부 취약점 비공개)
+D20261225-quickfetch-supplychain-skimmer|TA0001|T1195.002|확인|Sansec 직접 확인: TransPerfect OneLink·Clarip·UserWay 등 서드파티 벤더가 클라우드 저장소에서 배포하는 정상 자바스크립트 파일을 변조해 DigiCert·Barnes & Noble 등 결제 페이지에 악성 로더 주입
+D20261225-quickfetch-supplychain-skimmer|TA0009|T1056.003|확인|Sansec 직접 확인: 피해 사이트 결제 페이지에 진입한 방문자 브라우저에서 웹 스키머를 실행해 신용카드 번호·유효기간·CVV·이름·주소·이메일을 실시간 가로채기
+D20261225-quickfetch-supplychain-skimmer|TA0010|T1048|확인|Sansec 직접 확인: 훔친 카드·고객 정보를 RSA 암호화한 뒤 일반 HTTP 요청과 CSP connect-src 감시를 우회하는 대안 프로토콜(WebRTC)로 공격자 서버에 반출
+D20261225-supre-australia-skimmer-32k|TA0001|T1195.002|확인|언론 경유 Supré 발표 확인: 온라인 스토어에 연동된 외부 웹사이트 분석 서비스(연구자 식별 SkyGlue)가 침해돼 악성 스키밍 코드가 결제 페이지에 삽입
+D20261225-supre-australia-skimmer-32k|TA0009|T1056.003|확인|언론 경유 Supré 발표 확인: 정상 결제 입력란 위에 가짜 결제창을 덮어씌워 6주간(11/10~12/24) 고객 32,462명의 카드번호·유효기간·CVC·개인정보 가로채기
+D20261225-kfb-loan-broker-59k-breach|TA0009|T1213|확인|언론 경유 은행연합회 공식 발표 확인: 대출모집인 통합조회 시스템 외부 해킹으로 전 업권 대출모집인 약 5만 9,000여 명의 성명·주민등록번호·연락처·계약 금융회사명 및 일부 등록 심사 증빙서류 정보 유출
+D20261225-snuh-kpn-smartrpa-breach|TA0009|T1213|확인|언론 경유 서울대병원 공식 공지 확인: 카드 결제 위탁사 한국결제네트웍스(KPN) 가맹점 업무 시스템(SmartRPA) 비인가 접근으로 서울대병원 카드 결제 고객 일부의 환자번호·암호화/마스킹 카드번호·일부 유효기간 유출
+D20261225-yonsei-univ-ransomware-extortion|TA0040|T1657|추정|복수 언론 보도: 연세대학교 대표 홈페이지 서버 외부 침입 정황과 함께 대가 요구 취지의 협박성 메일 접수(랜섬웨어 여부·유출 범위는 서울경찰청 사이버수사대 수사 중)
